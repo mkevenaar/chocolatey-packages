@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url          = 'https://download.jetbrains.com/cpp/CLion-2026.3.0.2.exe'
-$checksum     = 'a0643cf87e1f49a5dce5100ed17cc6cf8cdc28efa3f307ab24fb4cf28798bc71'
+$url          = 'https://download.jetbrains.com/cpp/CLion-2026.3.0.3.exe'
+$checksum     = 'f7694998231e509324ba00f4dd158f58a81f56a31f853fb2e5ca62d2499723ce'
 $checksumType = 'sha256'
 
 # Workaround for https://youtrack.jetbrains.com/issue/IDEA-202935
