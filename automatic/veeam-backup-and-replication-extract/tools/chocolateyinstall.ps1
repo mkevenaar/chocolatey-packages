@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
-$url = 'https://download2.veeam.com/VBR/v13/VeeamExtract_13.1.0.411.zip'
-$checksum = '03ca9b3d04c467d9c44d735bc2671e756c70da8a15e32eb9d65d6ae65767a7d0'
+$url = 'https://download2.veeam.com/VBR/v13/VeeamExtract_13.2.0.193.zip'
+$checksum = '45313e6a52910d864684ef0f071c732f80f13870074db2e5c1f85b34d026865c'
 $checksumType = 'sha256'
 
 $packageArgs = @{
