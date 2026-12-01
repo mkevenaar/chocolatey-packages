@@ -1,11 +1,11 @@
 ﻿$ErrorActionPreference = 'Stop';
 $PackageParameters = Get-PackageParameters
-$Version      = '13.1.2.812'
+$Version      = '13.2.0.151'
 
 $toolsDir     = "$(Split-Path -Parent $MyInvocation.MyCommand.Definition)"
 
-$url          = 'https://download5.veeam.com/VAW/v13/VeeamAgentWindows_13.1.2.812.zip'
-$checksum     = '2be5e2a45a8dd85dd4664d1dd82389a129ac30e4a107f55f9d1dff6b1e0f8d45'
+$url          = 'https://download5.veeam.com/VAW/v13/VeeamAgentWindows_13.2.0.151.zip'
+$checksum     = '7bdee493163d543d62305a5c86e259e5d09ead47c5958843fc1e7ff046d39b72'
 $checksumType = 'sha256'
 
 Import-Module -Name "$($toolsDir)\helpers.ps1"

@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url          = 'http://download.aida64.com/aida64networkaudit840.zip'
-$checksum     = '9cb7ee43c31ecfcd2ca256046cdbb3d510349ee4e992528a892069fe2503f94c'
+$url          = 'http://download.aida64.com/aida64networkaudit850.zip'
+$checksum     = '84b0c4b043a4cf3f33de3f843e238e70b1cd07b39e347c00c06f39b168891dff'
 $checksumType = 'sha256'
 
 $packageArgs = @{

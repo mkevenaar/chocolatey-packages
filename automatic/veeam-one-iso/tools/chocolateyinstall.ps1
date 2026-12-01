@@ -4,11 +4,11 @@ $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $SettingsXmlPath = Join-Path $toolsDir 'VOSettings.xml'
 $SettingsXmlIsoPath = 'Setup\VOSettings.xml'
 
-$url = 'https://download2.veeam.com/VONE/v13/VeeamONE_13.1.0.7940.iso'
-$checksum = '1c97a15ea413378a852b8de2b5c4a5e0256c622d5a7c6315119a8f1698b53d74'
+$url = 'https://download2.veeam.com/VONE/v13/VeeamONE_13.2.0.8221_20261126.iso'
+$checksum = 'd933123177682b832ee3b494492b8cc4d89f24b3c31b05271c4da7c005a29bf6'
 $checksumType = 'sha256'
 
-$filename = 'VeeamONE_13.1.0.7940.iso'
+$filename = 'VeeamONE_13.2.0.8221_20261126.iso'
 $packagePath = $(Split-Path -parent $toolsDir)
 $installPath = Join-Path $packagePath $filename
 
