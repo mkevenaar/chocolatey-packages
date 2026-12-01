@@ -14,7 +14,7 @@ elseif ($osInfo.ProductType -ne 1) {
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $url          = 'https://win.desktop.evernote.com/builds/Evernote-latest.exe'
-$checksum     = 'CB701FBE81F7003FFBFDA42CD49013FBA5440ECB5925B4F8CF5C311A7418305C'
+$checksum     = '15850903CCFDA4A287D388B442670872B745E9B20E2F9BE035DA2471B9DA4E89'
 $checksumType = 'sha256'
 
 $packageArgs = @{
