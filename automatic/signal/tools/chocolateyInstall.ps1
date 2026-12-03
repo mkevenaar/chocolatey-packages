@@ -10,8 +10,8 @@ Set-AutoUpdate -Enable
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
   fileType       = 'exe'
-  url            = 'https://updates.signal.org/desktop/signal-desktop-win-8.36.0.exe'
-  checksum       = '4ba887638e25bf0d8c178b62274fd6d011c10c104f8db76b8855d1ca1af6483f'
+  url            = 'https://updates.signal.org/desktop/signal-desktop-win-8.37.0.exe'
+  checksum       = 'e37c0632fc0be780576c334abc3a1a599bab01bbced5a4653e3e8c995da8ac14'
   checksumType   = 'sha256'
   softwareName   = 'Signal *'
   silentArgs     = '/S'
