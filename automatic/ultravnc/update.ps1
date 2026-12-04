@@ -20,31 +20,33 @@ function global:au_GetLatest {
   $version = $versionMatch.Groups[1].Value
   $versionShort = $version -replace '\.', ''
 
-  $releaseLinks = @($versionPage.Links | Where-Object {
-    $_.href -match '/downloads/ultravnc/[^/]+\.html$' -and
-    [Net.WebUtility]::HtmlDecode(($_.outerHTML -replace '<[^>]+>', '')).Trim() -eq "UltraVNC $version"
-  } | Select-Object -ExpandProperty href -Unique)
-  if ($releaseLinks.Count -ne 1) { throw "Expected one release page for UltraVNC $version; found $($releaseLinks.Count)" }
-  $releaseUrl = [uri]::new([uri]$releases, $releaseLinks[0])
-  $releasePage = Invoke-WebRequest -Uri $releaseUrl -UseBasicParsing -ErrorAction Stop
+  # The uvnc.com download pages changed: the links are now
+  # /all/summary/<id>-ultravnc-1-8-3-2-x64-installer.html, and the file is
+  # behind a jDownloads agreement form. So take the installers from the
+  # uvnc.eu folder listing instead. The folder is named for the release line
+  # (1800 holds every 1.8.x build) or, for older releases, for the release
+  # itself (1640 held 1.6.4.0). Try both.
+  $versionParts = $version.Split('.')
+  $folders = @("$($versionParts[0])$($versionParts[1])00", $versionShort.PadRight(4, '0')) | Select-Object -Unique
 
   $urls = @{}
-  foreach ($architecture in @('x86', 'x64')) {
-    $downloadLinks = @($releasePage.Links | Where-Object {
-      $_.href -match "/summary/[^/]+/\d+-ultravnc-${versionShort}-${architecture}-setup\.html$"
-    } | Select-Object -ExpandProperty href -Unique)
-    if ($downloadLinks.Count -ne 1) { throw "Expected one $architecture installer for UltraVNC $version; found $($downloadLinks.Count)" }
-
-    # jDownloads returns a JavaScript redirect to the actual installer directory.
-    $downloadUrl = [uri]::new($releaseUrl, ($downloadLinks[0] -replace '/summary/', '/send/'))
-    $downloadPage = Invoke-WebRequest -Uri $downloadUrl -UseBasicParsing -ErrorAction Stop
-    $redirect = [regex]::Match($downloadPage.Content, '(?i)document\.location\.href\s*=\s*["''](?<Url>https://(?:www\.)?uvnc\.eu/download/[^"''<>]+)["'']')
-    if (!$redirect.Success) { throw "Unable to resolve the UltraVNC $version $architecture installer URL" }
-    $url = [Net.WebUtility]::HtmlDecode($redirect.Groups['Url'].Value)
-    if ([IO.Path]::GetFileName(([uri]$url).AbsolutePath) -ine "UltraVNC_${versionShort}_${architecture}_Setup.exe") {
-      throw "Unexpected installer URL for UltraVNC $version ${architecture}: $url"
+  foreach ($folder in $folders) {
+    $folderUrl = "https://uvnc.eu/download/$folder/"
+    try {
+      $listing = Invoke-WebRequest -Uri $folderUrl -UseBasicParsing -ErrorAction Stop
+    } catch {
+      continue
     }
-    $urls[$architecture] = $url
+    foreach ($architecture in @('x86', 'x64')) {
+      $fileName = "UltraVNC_${versionShort}_${architecture}_Setup.exe"
+      if (!$urls[$architecture] -and ($listing.Links.href -contains $fileName)) {
+        $urls[$architecture] = "$folderUrl$fileName"
+      }
+    }
+    if ($urls.x86 -and $urls.x64) { break }
+  }
+  if (!$urls.x86 -or !$urls.x64) {
+    throw "Unable to find the UltraVNC $version installers under https://uvnc.eu/download/ (tried $($folders -join ', '))"
   }
 
   # Retain the package's historical version format (for example, 1.2.3.4 -> 1.2340).
