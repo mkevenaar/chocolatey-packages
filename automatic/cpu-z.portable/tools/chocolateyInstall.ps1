@@ -5,8 +5,8 @@ $is64 = (Get-OSArchitectureWidth 64) -and $env:chocolateyForceX86 -ne 'true'
 
 $packageArgs = @{
   packageName   = $Env:ChocolateyPackageName
-  url           = 'https://download.cpuid.com/cpu-z/cpu-z_3.02-en.zip'
-  checksum      = 'faf62f6e883056a40f291bf9f3f348f51a2ab339d0a512f4724fdae964f35d8b'
+  url           = 'https://download.cpuid.com/cpu-z/cpu-z_3.02.1-en.zip'
+  checksum      = 'eed42dab7b8bd8a9b27ab7aedf4ab14d313bd6c9bbeed370b2eb0555b34faf18'
   checksumType  = 'sha256'
   unzipLocation = $toolsPath
 }

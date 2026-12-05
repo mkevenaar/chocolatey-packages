@@ -3,8 +3,8 @@
 $packageArgs = @{
   packageName    = $Env:ChocolateyPackageName
   fileType       = 'exe'
-  url            = 'https://download.cpuid.com/cpu-z/cpu-z_3.02-en.exe'
-  checksum       = '7109edaeffddd39b75d170d5465263185cc80103f37f49065709e91ddcecee8d'
+  url            = 'https://download.cpuid.com/cpu-z/cpu-z_3.02.1-en.exe'
+  checksum       = 'ee46f1ab5a4165bb64a9a51c51cfae579ac1c2f869f976efee245aef11e11a9e'
   checksumType   = 'sha256'
   silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
   validExitCodes = @(0)
