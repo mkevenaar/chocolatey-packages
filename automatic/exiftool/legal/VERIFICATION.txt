@@ -6,14 +6,14 @@ The installer have been downloaded from their official download link listed on <
 and can be verified like this:
 
 1. Download the following installers:
-  32-Bit: <https://sourceforge.net/projects/exiftool/files/exiftool-13.65_32.zip/download>
-  64-Bit: <https://sourceforge.net/projects/exiftool/files/exiftool-13.65_64.zip/download>
+  32-Bit: <https://sourceforge.net/projects/exiftool/files/exiftool-13.66_32.zip/download>
+  64-Bit: <https://sourceforge.net/projects/exiftool/files/exiftool-13.66_64.zip/download>
 2. You can use one of the following methods to obtain the checksum
   - Use powershell function 'Get-Filehash'
   - Use chocolatey utility 'checksum.exe'
 
   checksum type: sha256
-  checksum32: C4277CE3DE1B26524BDE7C8387138435A6D11F96CBFD397951E3A7A925016CE7
-  checksum64: 3ED377E69485924ABD624B5D6ECBE568D628E0471351D8F1CDE5AF77E2075DCE
+  checksum32: 790A6D46DB70A5693CF2DAC2932F6EF447E2FE01851B1A06E53D9EE649CB7F09
+  checksum64: B9C8CEFA6884698F645BCA9F676596C9F06840B25261F43F32DD2B823856788C
 
 File 'LICENSE.txt' is obtained from <https://exiftool.org/#license>
