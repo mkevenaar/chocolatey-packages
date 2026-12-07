@@ -3,8 +3,8 @@
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
   fileType      = 'exe'
-  url           = 'https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-2.1.9.Setup.exe'
-  checksum      = '3fa63ea453e75c0338f8f1444b511f38decdd002e17922a910aec5e29b85b751'
+  url           = 'https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12.Setup.exe'
+  checksum      = '6d05593b1b08ae886ff85c4bb70db494d7c628538b18aecd54a436fcb19c078e'
   checksumType  = 'sha256'
   silentArgs    = '/S'
   softwareName  = 'etcher*'

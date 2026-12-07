@@ -1,10 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url          = 'https://artifacts.elastic.co/downloads/kibana/kibana-9.4.10-windows-x86_64.zip'
-$checksum     = '7f5a3846a2a4aa1c2ec4f3aea4e5cd80ee4eafdcc4992d3fcd82d5b2dd1f1684'
+$url          = 'https://artifacts.elastic.co/downloads/kibana/kibana-9.6.0-windows-x86_64.zip'
+$checksum     = '541c2b0a7151ff69432334474ae0f4bf1329bd994ad9c70c578c2b0c920243a2'
 $checksumType = 'sha256'
-$version      = "9.4.10"
+$version      = "9.6.0"
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
