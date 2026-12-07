@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url = 'https://download.jetbrains.com/python/pycharm-2026.3.0.2.exe' 
-$checksum     = '93dd11806267d223ba906d55c67000775b4bfea8c60caea1ba2b8ec04df4ce3d'
+$url = 'https://download.jetbrains.com/python/pycharm-2026.3.1.exe' 
+$checksum     = '707310f987a8d6b48c7d6ad3967813c60da8fd93c621f21f87f9957f4db4684b'
 $checksumType = 'sha256'
 
 # Workaround for https://youtrack.jetbrains.com/issue/IDEA-202935
