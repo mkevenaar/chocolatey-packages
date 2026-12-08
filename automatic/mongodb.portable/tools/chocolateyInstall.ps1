@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = 'Stop';
-$url64          = 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.8.zip'
-$checksum64     = 'ee18c81847efebd869564e8ec42ca37b0cac7fe353c321969c5db16c3b7e4e8e'
+$url64          = 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9.zip'
+$checksum64     = 'ca8fc7941378a7a18aeffcdf02761b13da0d5affc87972354e42fcdb4463efb8'
 $checksumType64 = 'sha256'
 
 $binRoot = Get-ToolsLocation

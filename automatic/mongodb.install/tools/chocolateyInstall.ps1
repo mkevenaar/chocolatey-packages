@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop';
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url64          = 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.8-signed.msi'
-$checksum64     = '4841753f49c1e3e25d12ff63a049894b7d56e397f27f05303ccde5144a6ae060'
+$url64          = 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi'
+$checksum64     = '0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e'
 $checksumType64 = 'sha256'
 $silentArgs     = 'ADDLOCAL="ServerService,Server,ProductFeature,Router,MiscellaneousTools" /qn /norestart'
 $dataPath       = "$env:PROGRAMDATA\MongoDB\data\db"
