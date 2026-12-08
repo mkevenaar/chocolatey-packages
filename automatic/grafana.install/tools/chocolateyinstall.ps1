@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url64 = 'https://dl.grafana.com/oss/release/grafana-13.3.2.windows-amd64.msi'
-$checksum64 = '9a7292bde5560c36062e6cdeb5a82a1db011857340f7ff0e9e46181d32116e00'
+$url64 = 'https://dl.grafana.com/oss/release/grafana-13.4.0.windows-amd64.msi'
+$checksum64 = '1c928ee22d7240dce6690262496ea58a2cce057259867d1aa5ac44ae996709d6'
 $checksumType64 = 'sha256'
 
 $packageArgs = @{
