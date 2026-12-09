@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url          = 'https://download.cdn.viber.com/desktop/windows/29.7.0/ViberSetup.msi'
-$checksum     = '161E91908E30DB20902649BB4FE1DF9CBD27E2CC30B06E1D7B4168B8950923FF'
+$url          = 'https://download.cdn.viber.com/desktop/windows/29.9.0/ViberSetup.msi'
+$checksum     = '5F7574E9FC51DE9C1DC0B2D65D2280CFCFD3FEBD350C9A577C96CDDF0165FBA7'
 $checksumType = 'sha256'
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
