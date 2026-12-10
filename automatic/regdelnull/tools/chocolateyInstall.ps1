@@ -2,7 +2,7 @@
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $url          = 'https://download.sysinternals.com/files/Regdelnull.zip'
-$checksum     = 'c8eede7452ece5b41b5ebb2061e162854ac9a51dd7f5e7cfd84b943834433dae'
+$checksum     = '790c991925aa6a8d27f275f343e1850c565a6a451bdf219b798beb15f1452f6d'
 $checksumType = 'sha256'
 
 $packageArgs = @{
