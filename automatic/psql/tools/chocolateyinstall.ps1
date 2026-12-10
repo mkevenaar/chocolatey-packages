@@ -6,8 +6,8 @@ if (!(Get-OSArchitectureWidth -Compare 64)) { throw 'psql requires 64-bit Window
 
 $packageArgs = @{
   PackageName     = $Env:ChocolateyPackageName
-  Url64           = 'https://get.enterprisedb.com/postgresql/postgresql-19.0-3-windows-x64-binaries.zip'
-  Checksum64      = '07ACCCB9605C7A2DEBB32B3E4067334A8B5D34247F1E0028DA29C20CB3C0FA42'
+  Url64           = 'https://get.enterprisedb.com/postgresql/postgresql-19.0-4-windows-x64-binaries.zip'
+  Checksum64      = 'F46B3A4E94A932A3627E0EBC88935A13ED61CEE9F6C476B6860635A76EB37E80'
   ChecksumType64  = 'sha256'
   UnzipLocation   = $toolsDir
   SpecificFolder  = 'pgsql/bin'
