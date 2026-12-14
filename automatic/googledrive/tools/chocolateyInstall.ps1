@@ -2,7 +2,7 @@
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 . $toolsDir\helpers.ps1
 
-[version] $softwareVersion = '134.0.1.0'
+[version] $softwareVersion = '135.0.1.0'
 $installedVersion = Get-InstalledVersion
 
 if ($installedVersion -eq $softwareVersion -and !$env:ChocolateyForce) {
@@ -16,7 +16,7 @@ else {
   }
 
   $url = 'https://dl.google.com/drive-file-stream/GoogleDriveSetup.exe'
-  $checksum = '2E723B70B0F6693FB4C9B5E63DC1F484E4874F5A8CBDD2C28C5C392517F95F8E'
+  $checksum = '4484FA4B9276CE9181783AA8C74EC26BCF80DFC9477AA29F60000B7A86CBC23A'
   $checksumType = 'sha256'
 
   $packageArgs = @{
