@@ -1,10 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url          = 'https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-9.6.0-windows-x86_64.zip'
-$checksum     = 'ba62b40d468a1b51d62e75fef0d7c22a67aa9da5f709b5159bc492a7c2e4d6ab'
+$url          = 'https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-9.5.8-windows-x86_64.zip'
+$checksum     = '7d43f8f079717948ace33597503749c9d311192d782708531fd24456caef2d2c'
 $checksumType = 'sha256'
-$version      = "9.6.0"
+$version      = "9.5.8"
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
