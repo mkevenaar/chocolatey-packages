@@ -7,8 +7,8 @@ Package can be verified like this:
 
 1. Go to
 
-   x32: https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.2/td-setup-win-x86-7.5.2.exe
-   x64: https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.2/td-setup-win-x64-7.5.2.exe
+   x32: https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.3/td-setup-win-x86-7.5.3.exe
+   x64: https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.3/td-setup-win-x64-7.5.3.exe
 
    to download the installer.
 
@@ -16,8 +16,8 @@ Package can be verified like this:
    - Use powershell function 'Get-FileHash'
    - Use Chocolatey utility 'checksum.exe'
 
-   checksum32: 8E777B38F53F1569AF6BCFA982F451675FD06AFAC1196B95E2E29A2DEB153973
-   checksum64: 9E8A7906FCDC01A058595F3DCF1733F428750A7F56F49173D6270640E6C61009
+   checksum32: 5106928AE52A277AC47686ED5AE870EF5B3535F1F601F513FC9CFAD3D0ACBDD3
+   checksum64: 3DF4528EC476A548120BE47B2162107E28AD15401F7D0B758252B640A5973C6C
 
 
 File 'LICENSE.txt' is obtained from:

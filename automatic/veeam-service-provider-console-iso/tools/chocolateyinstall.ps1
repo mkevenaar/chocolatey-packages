@@ -4,11 +4,11 @@ $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $SettingsXmlPath = Join-Path $toolsDir 'VSPCSettings.xml'
 $SettingsXmlIsoPath = 'Setup\VSPCSettings.xml'
 
-$url = 'https://download2.veeam.com/VSPC/v9/VeeamServiceProviderConsole_9.3.0.35706_20260901.iso'
-$checksum = '931553a86de4478a726ac0e59313d894bb21fa7b35817b1c1873eab099f8887b'
+$url = 'https://download2.veeam.com/VSPC/v9/VeeamServiceProviderConsole_9.4.0.37477_20261212.iso'
+$checksum = '0e2722b49b1cf5f3a83b9d4a102e305426b44397e65a060753a4102053de5c7b'
 $checksumType = 'sha256'
 
-$filename = 'VeeamServiceProviderConsole_9.3.0.35706_20260901.iso'
+$filename = 'VeeamServiceProviderConsole_9.4.0.37477_20261212.iso'
 $packagePath = $(Split-Path -parent $toolsDir)
 $installPath = Join-Path $packagePath $filename
 
