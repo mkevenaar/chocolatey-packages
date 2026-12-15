@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url64          = 'https://release.gitkraken.dev/gkd/production/normal/windows/x64/12.7.1/3MrrtJyJmPFoqJFb6suOsNXyqfA/GitKrakenSetup.exe'
-$checksum64     = '0e99a7d99b95364a19c5bd0f7df6978e22e703ba3750a810d5798472797618c9'
+$url64          = 'https://release.gitkraken.dev/gkd/production/normal/windows/x64/12.8.0/3NVfUvxg59k03ft882sDCjUO2kZ/GitKrakenSetup.exe'
+$checksum64     = 'd48f5d744b6745aa4b8107e24e10dd274a79855552bb5e7318493c375d72844b'
 $checksumType64 = 'sha256'
 
 $packageArgs = @{
