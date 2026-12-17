@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url          = 'https://download.jetbrains.com/go/goland-2026.3.1.exe'
-$checksum     = '78850c24faff0b6b4192b9c468c8afcb0c60e8c85a5fbc25412a21f14f71f1c4'
+$url          = 'https://download.jetbrains.com/go/goland-2026.3.2.exe'
+$checksum     = 'f0d34a4edcf943167b9f958f8e68c247b8feb748c579c42e3495228b828b4d56'
 $checksumType = 'sha256'
 
 # Workaround for https://youtrack.jetbrains.com/issue/IDEA-202935
