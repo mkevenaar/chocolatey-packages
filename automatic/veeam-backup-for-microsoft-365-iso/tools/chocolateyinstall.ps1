@@ -1,11 +1,11 @@
 ﻿$ErrorActionPreference = 'Stop';
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
-$url = 'https://download2.veeam.com/VBO/v8/VeeamBackupMicrosoft365_8.7.2.7.iso'
-$checksum = 'a84e54a586e11f631fdce37321e0e9dbc10d55e3221cb9d2c7d3b6bdfa7a346d'
+$url = 'https://download2.veeam.com/VBO/v8/VeeamBackupMicrosoft365_8.7.5.7.iso'
+$checksum = 'a0ecba06438541fd63ae829f650cee8cbac75f75204a8522e0737fb213a3d87b'
 $checksumType = 'sha256'
 
-$filename = 'VeeamBackupMicrosoft365_8.7.2.7.iso'
+$filename = 'VeeamBackupMicrosoft365_8.7.5.7.iso'
 $packagePath = $(Split-Path -parent $toolsDir)
 $installPath = Join-Path $packagePath $filename
 
