@@ -3,10 +3,10 @@
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
 $url32          = 'http://repo.r1soft.com/trials/ServerBackup-Windows-Agent-x86.msi'
-$checksum32     = '6A76020F319AB48B8E86B3C1D3803BC1A0BA2A054E6DE34818A2D46B632719C6'
+$checksum32     = 'BDBF85C2333125A7E8454C0F0F457D760188CC8F1A128D07ED8C98A311C35514'
 $checksumType32 = 'sha256'
 $url64          = 'http://repo.r1soft.com/trials/ServerBackup-Windows-Agent-x64.msi'
-$checksum64     = '10140bfbf51b09ed1880ad9ae1f76ce65bae74baf31f9f20305e3030d2e5fa78'
+$checksum64     = '9a92a90f6849275a66d25a72354d9b5d66d130cf0b5849a4e86902972f0cd6e7'
 $checksumType64 = 'sha256'
 
 $packageArgs = @{
