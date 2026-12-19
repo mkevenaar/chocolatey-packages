@@ -6,13 +6,13 @@ The installer have been downloaded from their official download link listed on <
 and can be verified like this:
 
 1. Download the following installers:
-  32-Bit: <http://files3.majorgeeks.com/f5ac247efb6552c5ac8213024bac21bd58d7cf9a/multimedia/MusicBeeSetup_3_6_Update2.zip>
+  32-Bit: <http://files2.majorgeeks.com/278bdab57253765b3ab458a7d9295abf2f42ffb6/multimedia/MusicBeeSetup_3_7.zip>
 2. You can use one of the following methods to obtain the checksum
   - Use powershell function 'Get-Filehash'
   - Use chocolatey utility 'checksum.exe'
 
   checksum type: sha256
-  checksum32: D78749706BF368792B426E4C8D163072A9AB7119B9F3EFC608B8B3505DC5B164
+  checksum32: 3D11156C3006A4B302BCB540775BDD88543C90974715D7666EA59296F1D7F188
 
 File 'LICENSE.txt' is extracted from the software.
 
