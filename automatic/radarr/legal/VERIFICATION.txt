@@ -2,18 +2,18 @@ VERIFICATION
 Verification is intended to assist the Chocolatey moderators and community
 in verifying that this package's contents are trustworthy.
 
-The installer have been downloaded from their official download link listed on <https://github.com/Radarr/Radarr/releases/tag/v7.1.1.11035>
+The installer have been downloaded from their official download link listed on <https://github.com/Radarr/Radarr/releases/tag/v7.1.2.11103>
 and can be verified like this:
 
 1. Download the following installers:
-  32-Bit: <https://github.com/Radarr/Radarr/releases/download/v7.1.1.11035/Radarr.develop.7.1.1.11035.windows-core-x86-installer.exe>
-  64-Bit: <https://github.com/Radarr/Radarr/releases/download/v7.1.1.11035/Radarr.develop.7.1.1.11035.windows-core-x64-installer.exe>
+  32-Bit: <https://github.com/Radarr/Radarr/releases/download/v7.1.2.11103/Radarr.master.7.1.2.11103.windows-core-x86-installer.exe>
+  64-Bit: <https://github.com/Radarr/Radarr/releases/download/v7.1.2.11103/Radarr.master.7.1.2.11103.windows-core-x64-installer.exe>
 2. You can use one of the following methods to obtain the checksum
   - Use powershell function 'Get-Filehash'
   - Use chocolatey utility 'checksum.exe'
 
   checksum type: sha256
-  checksum32: F65B8A6C4B693A5E26CA2799BF1E8F83FB1ABEA7AB2D6B0C667FE6195B523F57
-  checksum64: 81FE3648A7A53D39B9D0A1C9954530838FBFF7B8CFBCAD6A25AF0F906A88D06E
+  checksum32: BD9B92EF1D8930FBB7E54C738176ED190488CFE890509DEFF4B0C62035C9B9D1
+  checksum64: 42E62C8F9A314CFC56E8025240193577F5C0CF0F549D19A25665EBD16D70A579
 
 File 'LICENSE.txt' is obtained from <https://github.com/Radarr/Radarr/blob/develop/LICENSE>

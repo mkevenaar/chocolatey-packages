@@ -6,8 +6,8 @@ $servicename = 'radarr'
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
   fileType      = 'exe'
-  file          = "$toolsDir\Radarr.develop.7.1.1.11035.windows-core-x86-installer.exe"
-  file64        = "$toolsDir\Radarr.develop.7.1.1.11035.windows-core-x64-installer.exe"
+  file          = "$toolsDir\Radarr.master.7.1.2.11103.windows-core-x86-installer.exe"
+  file64        = "$toolsDir\Radarr.master.7.1.2.11103.windows-core-x64-installer.exe"
   softwareName  = 'Radarr*'
   silentArgs     = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /LOG=`"$($env:TEMP)\$($env:chocolateyPackageName).$($env:chocolateyPackageVersion).InnoInstall.log`""
   validExitCodes = @(0)
