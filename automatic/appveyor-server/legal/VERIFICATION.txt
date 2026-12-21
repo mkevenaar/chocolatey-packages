@@ -12,7 +12,7 @@ and can be verified like this:
   - Use chocolatey utility 'checksum.exe'
 
   checksum type: sha256
-  checksum32: 4A6E07E7FC789016E7CED0F7D0477BAAB888F1CD3E7C0BB3E2719D608DF21F3D
+  checksum32: 59A2E32640BC4177DFB830A20718412437067EC64DA6C2C011D1705D504FDE11
 
 File 'LICENSE.txt' is obtained from <https://www.appveyor.com/terms-of-service/>
 
