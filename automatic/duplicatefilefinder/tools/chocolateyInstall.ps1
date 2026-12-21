@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url          = 'https://downloads.auslogics.com/en/duplicate-file-finder/auslogics-duplicate-file-finder-setup.exe?clientId=1845210161.1777464823'
-$checksum     = '06974e6b71790bdf09b9d5acd23ffeb98bb4ef5cd516fc4b96c0af2ee82425cc'
+$url          = 'https://downloads.auslogics.com/en/duplicate-file-finder/auslogics-duplicate-file-finder-setup.exe?clientId=1523100008.1797877090'
+$checksum     = '23e3eeb9afdda01e70685f6968cadf346d2b5dfa564ec25eae6e7a78e555404a'
 $checksumType = 'sha256'
 
 $packageArgs = @{
