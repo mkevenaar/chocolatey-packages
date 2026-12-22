@@ -6,12 +6,12 @@ The installer have been downloaded from their official download link listed on <
 and can be verified like this:
 
 1. Download the following installers:
-  32-Bit: <https://github.com/microsoft/terminal/releases/download/v1.26.3522.0/Microsoft.WindowsTerminalPreview_1.26.3522.0_8wekyb3d8bbwe.msixbundle>
+  32-Bit: <https://github.com/microsoft/terminal/releases/download/v1.26.3552.0/Microsoft.WindowsTerminalPreview_1.26.3552.0_8wekyb3d8bbwe.msixbundle>
 2. You can use one of the following methods to obtain the checksum
   - Use powershell function 'Get-Filehash'
   - Use chocolatey utility 'checksum.exe'
 
   checksum type: sha256
-  checksum32: CED526FF5689A415ADD28203261726A3845C0F72F398CA24C479B8AEA5B1E43B
+  checksum32: 425D421307449CA79AB71A604EA7B32F546B67BB455E6E4D9EC5B1B0B0B6F1F0
 
 File 'LICENSE.txt' is obtained from <https://github.com/microsoft/terminal/blob/master/LICENSE>
