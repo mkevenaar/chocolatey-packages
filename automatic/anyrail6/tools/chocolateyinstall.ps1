@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url          = 'https://www.anyrail.com/downloads/AnyRail/7.24/AnyRail7.24.0.msi'
-$checksum     = 'a53f63da0af8bcf45c539b390d516fe6aeaaca5a6a5f841c66a02d142f799461'
+$url          = 'https://www.anyrail.com/downloads/AnyRail/7.25/AnyRail7.25.0.msi'
+$checksum     = '8696f37bac591d387fc756dd97c966d7eeec0407a90d95a0399f9efb4beb7126'
 $checksumType = 'sha256'
 
 $packageArgs = @{
