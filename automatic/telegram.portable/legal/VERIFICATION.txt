@@ -7,8 +7,8 @@ Package can be verified like this:
 
 1. Go to
 
-   x32: https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.3/td-portable-win-x86-7.5.3.zip
-   x64: https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.3/td-portable-win-x64-7.5.3.zip
+   x32: https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-portable-win-x86-7.5.4.zip
+   x64: https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-portable-win-x64-7.5.4.zip
 
    to download the installer.
 
@@ -16,8 +16,8 @@ Package can be verified like this:
    - Use powershell function 'Get-FileHash'
    - Use Chocolatey utility 'checksum.exe'
 
-   checksum32: 06D5337901BFFB1F064E3C76FC03CD94BA263E6642D021011DDCE9BEAEBFA753
-   checksum64: DE0DDC61E7327C80056EECB6A41E32CB821210C4DD6626ACB0D5B6B3B5FC3A37
+   checksum32: 77301B80C31C0945DA4EDE68BE09568225715A6262C82E342BE2210753F0D13D
+   checksum64: 38E9883B491F1C7F3F5396E952C7FA5688ECD5C8E92945F9E28F7A34C853B274
 
 File 'LICENSE.txt' is obtained from:
     https://raw.githubusercontent.com/telegramdesktop/tdesktop/master/LICENSE

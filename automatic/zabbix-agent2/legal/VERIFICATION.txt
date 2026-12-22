@@ -7,8 +7,8 @@ Package can be verified like this:
 
 1. Go to
 
-   x32 url: https://cdn.zabbix.com/zabbix/binaries/stable/8.0/8.0.0/zabbix_agent2-8.0.0-windows-i386-openssl.msi
-   x64 url: https://cdn.zabbix.com/zabbix/binaries/stable/8.0/8.0.0/zabbix_agent2-8.0.0-windows-amd64-openssl.msi
+   x32 url: https://cdn.zabbix.com/zabbix/binaries/stable/8.0/8.0.1/zabbix_agent2-8.0.1-windows-i386-openssl.msi
+   x64 url: https://cdn.zabbix.com/zabbix/binaries/stable/8.0/8.0.1/zabbix_agent2-8.0.1-windows-amd64-openssl.msi
 
    to download the installer.
 
@@ -16,11 +16,11 @@ Package can be verified like this:
    - Use powershell function 'Get-FileHash'
    - Use Chocolatey utility 'checksum.exe'
 
-   checksum32: D13BC01EDFAA0AEC096804E313ECA0FC70B8310D2BFC7E09899001CF195FD7C7
-   checksum64: FCE3EE0C5921B124AB6D8481BAE5D3B822F0CB84EE761428C9DB29EC0BE7A237
+   checksum32: 0D365A0A52272DE002894075DC2E213192C66768872BF95CECBA1D8D664C095B
+   checksum64: 81C500C007B673AEC57DCD335C558A1E890C18FDA14E991597E52ECC430E00FE
 
 Using AU:
 
-   x32: Get-RemoteChecksum https://cdn.zabbix.com/zabbix/binaries/stable/8.0/8.0.0/zabbix_agent2-8.0.0-windows-i386-openssl.msi
-   x64: Get-RemoteChecksum https://cdn.zabbix.com/zabbix/binaries/stable/8.0/8.0.0/zabbix_agent2-8.0.0-windows-amd64-openssl.msi
+   x32: Get-RemoteChecksum https://cdn.zabbix.com/zabbix/binaries/stable/8.0/8.0.1/zabbix_agent2-8.0.1-windows-i386-openssl.msi
+   x64: Get-RemoteChecksum https://cdn.zabbix.com/zabbix/binaries/stable/8.0/8.0.1/zabbix_agent2-8.0.1-windows-amd64-openssl.msi
    
