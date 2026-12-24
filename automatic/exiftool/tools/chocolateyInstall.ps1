@@ -5,8 +5,8 @@ $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
   unzipLocation = $toolsDir
-  file          = "$toolsDir\exiftool-13.70_32.zip"
-  file64        = "$toolsDir\exiftool-13.70_64.zip"
+  file          = "$toolsDir\exiftool-13.71_32.zip"
+  file64        = "$toolsDir\exiftool-13.71_64.zip"
 }
 
 Get-ChocolateyUnzip  @packageArgs
