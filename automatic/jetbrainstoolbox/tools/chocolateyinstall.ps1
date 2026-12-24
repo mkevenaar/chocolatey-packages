@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url          = 'https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.1.90348.exe'
-$checksum     = '2170c2a4568ade483521db4cb89f5f2b0d0c53e01e3317a407b17e4935aa2c94'
+$url          = 'https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612.exe'
+$checksum     = '25bfd629a415f9f135bef314e81cd0cee9b1bb49cf4211d9b6db0437bd701472'
 $checksumType = 'sha256'
 
 $packageArgs = @{
