@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>veeam-backup-and-replication-installer-service</id>
+    <version>0.0</version>
+    <owners>Maurice Kevenaar</owners>
+    <title>Veeam Installer Service</title>
+    <authors>Veeam Software Group GmbH</authors>
+    <projectUrl>https://www.veeam.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@f474b1054aea051bc622e81927c9b242114046d9/icons/veeam-backup-and-replication-installer-service.png</iconUrl>
+    <copyright>Veeam Software Group GmbH</copyright>
+    <tags>veeam-backup-and-replication-installer-service veeam vbr backup admin</tags>
+    <releaseNotes>https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html</releaseNotes>
+    <licenseUrl>https://www.veeam.com/eula.html</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <packageSourceUrl>https://github.com/mkevenaar/chocolatey-packages/tree/master/automatic/veeam-backup-and-replication-installer-service</packageSourceUrl>
+    <docsUrl>https://helpcenter.veeam.com/docs/vbr/userguide/installer_service.html</docsUrl>
+    <mailingListUrl>https://forums.veeam.com/</mailingListUrl>
+    <summary>Veeam Installer Service</summary>
+    <description><![CDATA[## Veeam Installer Service
+
+Installs the Windows service that deploys, updates, and removes components on managed servers. Depending on the server’s role, it manages services such as Veeam Transport and Veeam Mount. [Veeam Installer Service](https://helpcenter.veeam.com/docs/vbr/userguide/installer_service.html)
+
+**Please Note**: This is an automatically updated package. If you find it is
+out of date by more than a day or two, please contact the maintainer(s) and
+let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) that the package is no longer updating correctly.
+]]></description>
+    <dependencies>
+      <dependency id="veeam-backup-and-replication-iso" version="[13.2.0.193]" />
+      <dependency id="chocolatey-isomount.extension" version="1.1.0" />
+      <dependency id="veeam.extension" version="1.2.0" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

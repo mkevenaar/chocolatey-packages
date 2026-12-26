@@ -36,15 +36,15 @@ This is a nuspec. It mostly adheres to https://docs.nuget.org/create/Nuspec-Refe
     <authors>Veeam Software Group GmbH</authors>
     <!-- projectUrl is required for the community feed -->
     <projectUrl>http://www.veeam.com/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@96276f2fee6fb9febe308d4397ec4b5427a62093/icons/veeam-backup-and-replication-console.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@bf47f88e5b832965666617fda16ab0430f1f8993/icons/veeam-backup-and-replication-console.png</iconUrl>
     <!-- copyright is usually years and software vendor, but not required for internal feeds -->
     <copyright>Veeam Software Group GmbH</copyright>
     <tags>veeam-backup-and-replication-console vbr veeam console admin</tags>
-    <releaseNotes>https://www.veeam.com/veeam_backup_11_0_release_notes_rn.pdf</releaseNotes>
+    <releaseNotes>https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html</releaseNotes>
     <licenseUrl>https://www.veeam.com/eula.html</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <packageSourceUrl>https://github.com/mkevenaar/chocolatey-packages/tree/master/automatic/veeam-backup-and-replication-console</packageSourceUrl>
-    <docsUrl>https://helpcenter.veeam.com/docs/backup/vsphere/overview.html</docsUrl>
+    <docsUrl>https://helpcenter.veeam.com/docs/vbr/userguide/backup_console.html</docsUrl>
     <mailingListUrl>https://forums.veeam.com/</mailingListUrl>
     <summary>Veeam Backup &amp; Replication console</summary>
     <description><![CDATA[## Exit when reboot detected
@@ -55,6 +55,15 @@ When installing / upgrading these packages, I would like to advise you to enable
 
 Veeam® Backup & Replication™ is a backup solution developed for VMware vSphere and Microsoft Hyper-V virtual environments. Veeam Backup & Replication provides a set of features for performing data protection and disaster recovery tasks.
 
+This package installs the console MSI. Use the Management package to install the console together with the available Explorer packages.
+
+The Windows client connects to a backup server so operators can configure managed infrastructure, monitor job sessions, and start recoveries. It can be installed on a separate administration workstation. [Veeam Console guide](https://helpcenter.veeam.com/docs/vbr/userguide/backup_console.html)
+
+### Package Parameters
+
+See the [package parameters](https://github.com/mkevenaar/chocolatey-packages/blob/master/automatic/veeam-backup-and-replication-console/PARAMETERS.md) to set the installation directory.
+
+<!-- PARAMETERS.md -->
 **Please Note**: This is an automatically updated package. If you find it is
 out of date by more than a day or two, please contact the maintainer(s) and
 let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) that the package is no longer updating correctly.
@@ -63,11 +72,14 @@ let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) th
 
     <!-- Specifying dependencies and version ranges? https://docs.nuget.org/create/versioning#specifying-version-ranges-in-.nuspec-files -->
     <dependencies>
-      <dependency id="veeam-backup-and-replication-iso" version="[11.0.1.1261]" />
+      <dependency id="veeam-backup-and-replication-iso" version="[13.2.0.193]" />
       <dependency id="chocolatey-isomount.extension" version="1.1.0" />
-      <dependency id="DotNet4.7.2" />
-      <dependency id="SQL2014.SMO" />
-      <dependency id="ms-reportviewer2015" />
+      <dependency id="veeam.extension" version="1.2.0" />
+      <dependency id="dotnetfx" version="4.8" />
+      <dependency id="dotnet-10.0-windowshosting" version="10.0.15" />
+      <dependency id="dotnet-10.0-desktopruntime" version="10.0.15" />
+      <dependency id="powershell-core" version="7.6.10" />
+      <dependency id="webview2-runtime" version="157.0.4341.57" />
     </dependencies>
 
     <!--<provides>NOT YET IMPLEMENTED</provides>-->

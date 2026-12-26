@@ -1,7 +1,7 @@
 # Veeam Backup & Replication Catalog
 
 <img
-  src="https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@9f443d73fb61627f7009b4caf5dbf104afc95c5b/icons/veeam-backup-and-replication-catalog.png"
+  src="https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@57d7fb774b68710970f5590b6fcb71568251946e/icons/veeam-backup-and-replication-catalog.png"
   alt="Package icon"
   width="32" height="32"/>
 
@@ -46,31 +46,43 @@ Veeam Backup Catalog comprises Veeam Guest Catalog services that run on the
 following servers in the backup infrastructure: Veeam backup server and Veeam
 Backup Enterprise Manager server.
 
+The Catalog stores file indexes recorded by backup jobs. With guest file
+indexing enabled, Enterprise Manager can search across the indexed backups for
+individual files and offer file-level recovery.
+[Veeam guest file indexing](https://helpcenter.veeam.com/docs/vbr/userguide/indexing_catalog.html)
+
 #### Package Parameters
 
 To have choco remember parameters on upgrade, be sure to set
 `choco feature enable -n=useRememberedArgumentsForUpgrades`.
 
-This package accepts a lot of parameters. Some of them are required the
-installation. For the full list of parameters, please have a look at the
-[documentation](https://github.com/mkevenaar/chocolatey-packages/blob/master/automatic/veeam-backup-and-replication-catalog/PARAMETERS.md)
+See the
+[package parameters](https://github.com/mkevenaar/chocolatey-packages/blob/master/automatic/veeam-backup-and-replication-catalog/PARAMETERS.md)
+for catalog storage, port, and service account settings.
 
-- `/catalogLocation` - Specifies a path to the catalog folder where index files
-  must be stored. By default, Veeam Backup & Replication creates the VBRCatalog
-  folder on a volume with the maximum amount of free space
-- `/username` - Specifies a user account under which the Veeam Guest Catalog
-  Service will run. If you do not specify this parameter, the Veeam Guest
-  Catalog Service will run under the Local System account.
-- `/password` - This parameter must be used if you have specified the /username
-  parameter. Specifies a password for the account under which the Veeam Guest
-  Catalog Service will run.
-- `/port` - Specifies a TCP port that will be used by the Veeam Guest Catalog
-  Service. By default, port number 9393 is used.
-- `/create` - Create the requested user on this machine, this user will be added
-  to the local Administrators group.
+- `/catalogLocation` - Sets the folder where Veeam stores catalog index files.
+  Veeam defaults to a `VBRCatalog` folder on the volume with the most free
+  space.
+- `/port` - Sets the Veeam Guest Catalog Service TCP port. Accepts integers from
+  `1` through `65535` and defaults to `9393`.
+- `/username` - Runs the Veeam Guest Catalog Service under a custom account. Use
+  a local username or a qualified account such as `DOMAIN\username`. A fresh
+  installation defaults to LocalSystem.
+- `/password` - Supplies the service account password. Use this together with
+  `/username`.
+- `/create` - Creates a local account and adds it to the local Administrators
+  group. Requires an unqualified `/username` and `/password`.
+
+`/create` defaults to off. Use the switch by itself or set it to `1`, `true`, or
+`yes` to enable it. Use `0`, `false`, or `no` to disable it.
 
 Example:
 `choco install veeam-backup-and-replication-catalog --params "/port:9000 /catalogLocation:D:\VBRCatalog"`
+
+See the
+[Veeam Help Center catalog settings](https://helpcenter.veeam.com/docs/vbr/em/em_silent_install.html#configuration-parameters)
+for the Veeam catalog port and storage defaults. The Catalog MSI's service
+account properties are defined in the ISO setup settings.
 **Please Note**: This is an automatically updated package. If you find it is
 out of date by more than a day or two, please contact the maintainer(s) and
 let them know
@@ -81,6 +93,6 @@ that the package is no longer updating correctly.
 
 [Chocolatey Package Page](https://community.chocolatey.org/packages/veeam-backup-and-replication-catalog)
 
-[Software Site](http://www.veeam.com/)
+[Software Site](https://www.veeam.com)
 
 [Package Source](https://github.com/mkevenaar/chocolatey-packages/tree/master/automatic/veeam-backup-and-replication-catalog)

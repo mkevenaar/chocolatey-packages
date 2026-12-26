@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>veeam-backup-and-replication-mount-service</id>
+    <version>0.0</version>
+    <owners>Maurice Kevenaar</owners>
+    <title>Veeam Mount Service</title>
+    <authors>Veeam Software Group GmbH</authors>
+    <projectUrl>https://www.veeam.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@ef97c013bb94b6881fb056324f8ce8bb7cccce24/icons/veeam-backup-and-replication-mount-service.png</iconUrl>
+    <copyright>Veeam Software Group GmbH</copyright>
+    <tags>veeam-backup-and-replication-mount-service veeam vbr backup admin</tags>
+    <releaseNotes>https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html</releaseNotes>
+    <licenseUrl>https://www.veeam.com/eula.html</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <packageSourceUrl>https://github.com/mkevenaar/chocolatey-packages/tree/master/automatic/veeam-backup-and-replication-mount-service</packageSourceUrl>
+    <docsUrl>https://helpcenter.veeam.com/docs/vbr/userguide/mount_server.html</docsUrl>
+    <mailingListUrl>https://forums.veeam.com/</mailingListUrl>
+    <summary>Veeam Mount Service</summary>
+    <description><![CDATA[## Veeam Mount Service
+
+Installs the Windows mount service for file-level and application-item recovery. The mount server makes backed-up disks available to recovery tools so administrators can browse guest files and restore selected data. [Veeam mount servers](https://helpcenter.veeam.com/docs/vbr/userguide/mount_server.html)
+
+**Please Note**: This is an automatically updated package. If you find it is
+out of date by more than a day or two, please contact the maintainer(s) and
+let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) that the package is no longer updating correctly.
+]]></description>
+    <dependencies>
+      <dependency id="veeam-backup-and-replication-iso" version="[13.2.0.193]" />
+      <dependency id="chocolatey-isomount.extension" version="1.1.0" />
+      <dependency id="veeam.extension" version="1.2.0" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

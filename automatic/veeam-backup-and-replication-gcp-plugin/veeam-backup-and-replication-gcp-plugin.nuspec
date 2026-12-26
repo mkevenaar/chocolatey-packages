@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>veeam-backup-and-replication-gcp-plugin</id>
+    <version>0.0</version>
+    <owners>Maurice Kevenaar</owners>
+    <title>Veeam Backup &amp; Replication Plug-In for Google Cloud</title>
+    <authors>Veeam Software Group GmbH</authors>
+    <projectUrl>https://www.veeam.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@6d06e567427514299ed460652dd5a8b2ced2441e/icons/veeam-backup-and-replication-gcp-plugin.png</iconUrl>
+    <copyright>Veeam Software Group GmbH</copyright>
+    <tags>veeam-backup-and-replication-gcp-plugin veeam vbr backup admin</tags>
+    <releaseNotes>https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html</releaseNotes>
+    <licenseUrl>https://www.veeam.com/eula.html</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <packageSourceUrl>https://github.com/mkevenaar/chocolatey-packages/tree/master/automatic/veeam-backup-and-replication-gcp-plugin</packageSourceUrl>
+    <docsUrl>https://helpcenter.veeam.com/docs/vbr/userguide/platform_support.html</docsUrl>
+    <mailingListUrl>https://forums.veeam.com/</mailingListUrl>
+    <summary>Veeam Backup &amp; Replication Plug-In for Google Cloud</summary>
+    <description><![CDATA[## Veeam Backup & Replication Plug-In for Google Cloud
+
+Installs the server-side plug-in on the Windows backup server. Connect supported Google Cloud backup appliances to manage their data protection and recovery operations centrally. [Connecting cloud appliances](https://helpcenter.veeam.com/docs/vbr/userguide/setup_add_server.html)
+
+**Please Note**: This is an automatically updated package. If you find it is
+out of date by more than a day or two, please contact the maintainer(s) and
+let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) that the package is no longer updating correctly.
+]]></description>
+    <dependencies>
+      <dependency id="veeam-backup-and-replication-iso" version="[13.2.0.193]" />
+      <dependency id="chocolatey-isomount.extension" version="1.1.0" />
+      <dependency id="veeam.extension" version="1.2.0" />
+      <dependency id="veeam-backup-and-replication-server" version="[13.2.0.193]" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

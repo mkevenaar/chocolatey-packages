@@ -36,15 +36,15 @@ This is a nuspec. It mostly adheres to https://docs.nuget.org/create/Nuspec-Refe
     <authors>Veeam Software Group GmbH</authors>
     <!-- projectUrl is required for the community feed -->
     <projectUrl>http://www.veeam.com/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@3b43537c8f99e1ea08563dbe1587c158c4f52e3c/icons/veeam-backup-and-replication-server.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@6eb0335e3c55dc98da74666043bb674fa3a1a139/icons/veeam-backup-and-replication-server.png</iconUrl>
     <!-- copyright is usually years and software vendor, but not required for internal feeds -->
     <copyright>Veeam Software Group GmbH</copyright>
     <tags>veeam-backup-and-replication-server vbr veeam server admin</tags>
-    <releaseNotes>https://www.veeam.com/veeam_backup_11_0_release_notes_rn.pdf</releaseNotes>
+    <releaseNotes>https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html</releaseNotes>
     <licenseUrl>https://www.veeam.com/eula.html</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <packageSourceUrl>https://github.com/mkevenaar/chocolatey-packages/tree/master/automatic/veeam-backup-and-replication-server</packageSourceUrl>
-    <docsUrl>https://helpcenter.veeam.com/docs/backup/vsphere/overview.html</docsUrl>
+    <docsUrl>https://helpcenter.veeam.com/docs/vbr/userguide/installation.html</docsUrl>
     <mailingListUrl>https://forums.veeam.com/</mailingListUrl>
     <summary>Veeam Backup &amp; Replication Server</summary>
     <description><![CDATA[## Exit when reboot detected
@@ -55,13 +55,15 @@ When installing / upgrading these packages, I would like to advise you to enable
 
 Veeam® Backup & Replication™ helps businesses achieve comprehensive data protection for ALL workloads — virtual, physical and cloud-based workloads. With a single console, achieve fast, flexible and reliable backup, recovery and replication of all applications and data.
 
-**NOTE** You do have to install a SQL Server before you can use this package.
+This package installs the backup server MSI. Before installation, provision a supported PostgreSQL or Microsoft SQL Server instance and review the [backup server requirements](https://helpcenter.veeam.com/docs/vbr/userguide/system_requirements_backup_server.html).
+
+The Windows backup server coordinates jobs and records configuration and session history in its database. It manages resources such as proxies and repositories, while operators can connect from a separate Windows console. [Veeam backup infrastructure](https://helpcenter.veeam.com/docs/vbr/userguide/backup_architecture.html)
 
 ### Package Parameters
 
 To have choco remember parameters on upgrade, be sure to set `choco feature enable -n=useRememberedArgumentsForUpgrades`.
 
-This package accepts a lot of parameters. Some of them are required the installation. For the full list of parameters, please have a look at the [documentation](https://github.com/mkevenaar/chocolatey-packages/blob/master/automatic/veeam-backup-and-replication-server/PARAMETERS.md)
+See the [package parameters](https://github.com/mkevenaar/chocolatey-packages/blob/master/automatic/veeam-backup-and-replication-server/PARAMETERS.md) for database, service account, license, and port settings.
 
 <!-- PARAMETERS.md -->
 **Please Note**: This is an automatically updated package. If you find it is
@@ -72,13 +74,15 @@ let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) th
 
     <!-- Specifying dependencies and version ranges? https://docs.nuget.org/create/versioning#specifying-version-ranges-in-.nuspec-files -->
     <dependencies>
-      <dependency id="veeam-backup-and-replication-iso" version="[11.0.1.1261]" />
-      <dependency id="veeam-backup-and-replication-catalog" version="[11.0.1.1261]" />
+      <dependency id="veeam-backup-and-replication-iso" version="[13.2.0.193]" />
+      <dependency id="veeam-backup-and-replication-catalog" version="[13.2.0.193]" />
       <dependency id="chocolatey-isomount.extension" version="1.1.0" />
-      <dependency id="DotNet4.7.2" />
-      <dependency id="vcredist140" />
-      <dependency id="SQL2014.SMO" />
-      <dependency id="ms-reportviewer2015" />
+      <dependency id="veeam.extension" version="1.2.0" />
+      <dependency id="dotnetfx" version="4.8" />
+      <dependency id="dotnet-10.0-windowshosting" version="10.0.15" />
+      <dependency id="vcredist140" version="14.50.35719" />
+      <dependency id="powershell-core" version="7.6.10" />
+      <dependency id="SQL2014.ClrTypes" />
     </dependencies>
 
     <!--<provides>NOT YET IMPLEMENTED</provides>-->

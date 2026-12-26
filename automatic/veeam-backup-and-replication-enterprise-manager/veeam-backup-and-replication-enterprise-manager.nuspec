@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>veeam-backup-and-replication-enterprise-manager</id>
+    <version>0.0</version>
+    <owners>Maurice Kevenaar</owners>
+    <title>Veeam Backup Enterprise Manager</title>
+    <authors>Veeam Software Group GmbH</authors>
+    <projectUrl>https://www.veeam.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@911cf1949741e90d4bfcb761d75e02ec46c35a23/icons/veeam-backup-and-replication-enterprise-manager.png</iconUrl>
+    <copyright>Veeam Software Group GmbH</copyright>
+    <tags>veeam-backup-and-replication-enterprise-manager vbr veeam backup management admin</tags>
+    <releaseNotes>https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html</releaseNotes>
+    <licenseUrl>https://www.veeam.com/eula.html</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <packageSourceUrl>https://github.com/mkevenaar/chocolatey-packages/tree/master/automatic/veeam-backup-and-replication-enterprise-manager</packageSourceUrl>
+    <docsUrl>https://helpcenter.veeam.com/docs/vbr/em/em_deployment_windows.html</docsUrl>
+    <mailingListUrl>https://forums.veeam.com/</mailingListUrl>
+    <summary>Veeam Backup Enterprise Manager for Windows</summary>
+    <description><![CDATA[## Veeam Backup Enterprise Manager
+
+Veeam Backup Enterprise Manager provides a web interface for managing multiple Veeam Backup & Replication servers and searching for backed-up data.
+
+This package installs the Enterprise Manager MSI. Before installation, enable the required IIS roles and services and provision a supported PostgreSQL or Microsoft SQL Server instance. See the [Enterprise Manager system requirements](https://helpcenter.veeam.com/docs/vbr/em/system_requirements.html).
+
+Enterprise Manager brings jobs and reports from registered backup servers into one view. It can also search indexed backups and delegate supported restores without giving each operator direct access to every backup server. [Veeam Enterprise Manager guide](https://helpcenter.veeam.com/docs/vbr/em/introduction.html)
+
+### Package Parameters
+
+To have Chocolatey remember parameters on upgrade, enable `choco feature enable -n=useRememberedArgumentsForUpgrades`.
+
+See the [package parameters](https://github.com/mkevenaar/chocolatey-packages/blob/master/automatic/veeam-backup-and-replication-enterprise-manager/PARAMETERS.md) for database, service account, web, and license settings.
+
+<!-- PARAMETERS.md -->
+**Please Note**: This is an automatically updated package. If you find it is
+out of date by more than a day or two, please contact the maintainer(s) and
+let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) that the package is no longer updating correctly.
+]]></description>
+    <dependencies>
+      <dependency id="veeam-backup-and-replication-iso" version="[13.2.0.193]" />
+      <dependency id="veeam-backup-and-replication-catalog" version="[13.2.0.193]" />
+      <dependency id="chocolatey-isomount.extension" version="1.1.0" />
+      <dependency id="veeam.extension" version="1.2.0" />
+      <dependency id="dotnetfx" version="4.8" />
+      <dependency id="dotnet-10.0-windowshosting" version="10.0.15" />
+      <dependency id="vcredist140" version="14.50.35719" />
+      <dependency id="SQL2014.ClrTypes" />
+      <dependency id="urlrewrite" />
+      <dependency id="iis-arr" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

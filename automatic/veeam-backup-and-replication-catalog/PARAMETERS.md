@@ -1,13 +1,17 @@
-# Veeam Veeam Backup & Replication Catalog package parameters
+# Veeam Backup & Replication Catalog package parameters
 
 ## Package Parameters
 
 The package accepts the following optional parameters:
 
-* `/catalogLocation` - Specifies a path to the catalog folder where index files must be stored. By default, Veeam Backup & Replication creates the VBRCatalog folder on a volume with the maximum amount of free space
-* `/username` - Specifies a user account under which the Veeam Guest Catalog Service will run. If you do not specify this parameter, the Veeam Guest Catalog Service will run under the Local System account.
-* `/password` - This parameter must be used if you have specified the /username parameter. Specifies a password for the account under which the Veeam Guest Catalog Service will run.
-* `/port` - Specifies a TCP port that will be used by the Veeam Guest Catalog Service. By default, port number 9393 is used.
-* `/create` - Create the requested user on this machine, this user will be added to the local Administrators group.
+* `/catalogLocation` - Sets the folder where Veeam stores catalog index files. Veeam defaults to a `VBRCatalog` folder on the volume with the most free space.
+* `/port` - Sets the Veeam Guest Catalog Service TCP port. Accepts integers from `1` through `65535` and defaults to `9393`.
+* `/username` - Runs the Veeam Guest Catalog Service under a custom account. Use a local username or a qualified account such as `DOMAIN\username`. A fresh installation defaults to LocalSystem.
+* `/password` - Supplies the service account password. Use this together with `/username`.
+* `/create` - Creates a local account and adds it to the local Administrators group. Requires an unqualified `/username` and `/password`.
+
+`/create` defaults to off. Use the switch by itself or set it to `1`, `true`, or `yes` to enable it. Use `0`, `false`, or `no` to disable it.
 
 Example: `choco install veeam-backup-and-replication-catalog --params "/port:9000 /catalogLocation:D:\VBRCatalog"`
+
+See the [Veeam Help Center catalog settings](https://helpcenter.veeam.com/docs/vbr/em/em_silent_install.html#configuration-parameters) for the Veeam catalog port and storage defaults. The Catalog MSI's service account properties are defined in the ISO setup settings.

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>veeam-explorer-for-postgresql</id>
+    <version>0.0</version>
+    <owners>Maurice Kevenaar</owners>
+    <title>Veeam Explorer for PostgreSQL</title>
+    <authors>Veeam Software Group GmbH</authors>
+    <projectUrl>https://www.veeam.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@f79654a2644d0d413986794aa00d4ca25efd93ac/icons/veeam-explorer-for-postgresql.png</iconUrl>
+    <copyright>Veeam Software Group GmbH</copyright>
+    <tags>veeam-explorer-for-postgresql veeam vbr backup admin</tags>
+    <releaseNotes>https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html</releaseNotes>
+    <licenseUrl>https://www.veeam.com/eula.html</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <packageSourceUrl>https://github.com/mkevenaar/chocolatey-packages/tree/master/automatic/veeam-explorer-for-postgresql</packageSourceUrl>
+    <docsUrl>https://helpcenter.veeam.com/docs/vbr/userguide/vep_user_guide.html</docsUrl>
+    <mailingListUrl>https://forums.veeam.com/</mailingListUrl>
+    <summary>Veeam Explorer for PostgreSQL</summary>
+    <description><![CDATA[## Veeam Explorer for PostgreSQL
+
+Installs Veeam Explorer for PostgreSQL alongside the Windows console. Use it to restore an instance or selected databases, publish a backed-up instance for access, or export individual databases from supported Veeam restore points. [Veeam PostgreSQL Explorer guide](https://helpcenter.veeam.com/docs/vbr/userguide/vep_user_guide.html)
+
+**Please Note**: This is an automatically updated package. If you find it is
+out of date by more than a day or two, please contact the maintainer(s) and
+let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) that the package is no longer updating correctly.
+]]></description>
+    <dependencies>
+      <dependency id="veeam-backup-and-replication-iso" version="[13.2.0.193]" />
+      <dependency id="chocolatey-isomount.extension" version="1.1.0" />
+      <dependency id="veeam.extension" version="1.2.0" />
+      <dependency id="veeam-backup-and-replication-console" version="[13.2.0.193]" />
+      <dependency id="dotnet-10.0-desktopruntime" version="10.0.15" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

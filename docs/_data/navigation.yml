@@ -327,18 +327,126 @@ toc:
         url: /packages/ultravnc.html
       - page: 'Veeam Agent for Microsoft Windows'
         url: /packages/veeamagent.html
+      - page: 'Veeam Agent for Linux Redistributable'
+        url: /packages/veeambackupandreplicationagentlinuxredist.html
+      - page: 'Veeam Agent for Mac Redistributable'
+        url: /packages/veeambackupandreplicationagentmacredist.html
+      - page: 'Veeam Agent for Unix Redistributable'
+        url: /packages/veeambackupandreplicationagentunixredist.html
+      - page: 'Veeam Agent for Microsoft Windows Redistributable'
+        url: /packages/veeambackupandreplicationagentwindowsredist.html
+      - page: 'Veeam Plug-Ins for Enterprise Applications Redistributable'
+        url: /packages/veeambackupandreplicationapppluginredist.html
+      - page: 'Veeam Backup & Replication Plug-In for AWS'
+        url: /packages/veeambackupandreplicationawsplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for AWS UI Extension'
+        url: /packages/veeambackupandreplicationawspluginui.html
+      - page: 'Veeam Backup & Replication Plug-In for Microsoft Azure'
+        url: /packages/veeambackupandreplicationazureplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for Microsoft Azure UI Extension'
+        url: /packages/veeambackupandreplicationazurepluginui.html
+      - page: 'Veeam Backup Update Service'
+        url: /packages/veeambackupandreplicationbackupupdateservice.html
       - page: 'Veeam Backup & Replication Catalog'
         url: /packages/veeambackupandreplicationcatalog.html
       - page: 'Veeam Backup & Replication Console'
         url: /packages/veeambackupandreplicationconsole.html
+      - page: 'Veeam Plug-In for Data & AI Command Platform'
+        url: /packages/veeambackupandreplicationdataaiplugin.html
+      - page: 'Dell Data Domain DD Boost SDK for Veeam Backup & Replication'
+        url: /packages/veeambackupandreplicationdellddboostsdk.html
+      - page: 'Veeam Distribution Service'
+        url: /packages/veeambackupandreplicationdistributionservice.html
+      - page: 'Veeam Backup Enterprise Manager'
+        url: /packages/veeambackupandreplicationenterprisemanager.html
+      - page: 'Microsoft Entra ID Plug-In for Veeam Backup & Replication'
+        url: /packages/veeambackupandreplicationentraidplugin.html
       - page: 'Veeam Backup & Replication Extract Utility'
         url: /packages/veeambackupandreplicationextract.html
+      - page: 'Veeam Backup & Replication Plug-In for Google Cloud'
+        url: /packages/veeambackupandreplicationgcpplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for Google Cloud UI Extension'
+        url: /packages/veeambackupandreplicationgcppluginui.html
+      - page: 'HPE StoreOnce Catalyst SDK for Veeam Backup & Replication'
+        url: /packages/veeambackupandreplicationhpestoreoncesdk.html
+      - page: 'Veeam Backup & Replication Plug-In for Scale Computing HyperCore'
+        url: /packages/veeambackupandreplicationhypercoreplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for Scale Computing HyperCore UI Extension'
+        url: /packages/veeambackupandreplicationhypercorepluginui.html
+      - page: 'Veeam Installer Service'
+        url: /packages/veeambackupandreplicationinstallerservice.html
       - page: 'Veeam Backup & Replication ISO downloader'
         url: /packages/veeambackupandreplicationiso.html
+      - page: 'Veeam Backup & Replication Plug-In for Kasten'
+        url: /packages/veeambackupandreplicationkastenplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for Kasten UI Extension'
+        url: /packages/veeambackupandreplicationkastenpluginui.html
+      - page: 'Veeam Backup & Replication Plug-In for KubeVirt'
+        url: /packages/veeambackupandreplicationkubevirtplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for KubeVirt UI Extension'
+        url: /packages/veeambackupandreplicationkubevirtpluginui.html
       - page: 'Veeam Backup & Replication Management Console'
         url: /packages/veeambackupandreplicationmanagement.html
+      - page: 'Veeam Backup & Replication Plug-In for HPE Morpheus VM Essentials'
+        url: /packages/veeambackupandreplicationmorpheusplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for HPE Morpheus VM Essentials UI Extension'
+        url: /packages/veeambackupandreplicationmorpheuspluginui.html
+      - page: 'Veeam Mount Service'
+        url: /packages/veeambackupandreplicationmountservice.html
+      - page: 'Veeam Backup & Replication Plug-In for Nutanix AHV'
+        url: /packages/veeambackupandreplicationnutanixahvplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for Nutanix AHV UI Extension'
+        url: /packages/veeambackupandreplicationnutanixahvpluginui.html
+      - page: 'Veeam OpenSSL FIPS Redistributable'
+        url: /packages/veeambackupandreplicationopensslfips.html
+      - page: 'Veeam Backup & Replication Plug-In for OpenStack'
+        url: /packages/veeambackupandreplicationopenstackplugin.html
+      - page: 'Veeam OpenTelemetry Cloud Collector'
+        url: /packages/veeambackupandreplicationotelcloudcollector.html
+      - page: 'Veeam Backup & Replication Plug-In for oVirt KVM'
+        url: /packages/veeambackupandreplicationovirtkvmplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for oVirt KVM UI Extension'
+        url: /packages/veeambackupandreplicationovirtkvmpluginui.html
+      - page: 'Veeam Platform Service Plug-In for Updater'
+        url: /packages/veeambackupandreplicationplatformupdater.html
+      - page: 'Veeam Backup & Replication Plug-In for Platform9 UI Extension'
+        url: /packages/veeambackupandreplicationplatform9pluginui.html
+      - page: 'Veeam Plug-In Worker'
+        url: /packages/veeambackupandreplicationpluginworker.html
+      - page: 'Veeam Backup & Replication Plug-In for Proxmox VE'
+        url: /packages/veeambackupandreplicationproxmoxveplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for Proxmox VE UI Extension'
+        url: /packages/veeambackupandreplicationproxmoxvepluginui.html
+      - page: 'Veeam Backup & Replication Reverse Proxy Service'
+        url: /packages/veeambackupandreplicationreverseproxy.html
       - page: 'Veeam Backup & Replication Server'
         url: /packages/veeambackupandreplicationserver.html
+      - page: 'Veeam Standby Service'
+        url: /packages/veeambackupandreplicationstandbyservice.html
+      - page: 'Veeam Backup Transport Service'
+        url: /packages/veeambackupandreplicationtransportservice.html
+      - page: 'Veeam Backup & Replication Plug-In for Universal Hypervisor API'
+        url: /packages/veeambackupandreplicationuhapiplugin.html
+      - page: 'Veeam Backup & Replication Updater'
+        url: /packages/veeambackupandreplicationupdater.html
+      - page: 'Veeam Backup & Replication Updater Plug-In'
+        url: /packages/veeambackupandreplicationupdaterplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for VergeOS UI Extension'
+        url: /packages/veeambackupandreplicationvergeospluginui.html
+      - page: 'VMware VDDK for Veeam Backup & Replication'
+        url: /packages/veeambackupandreplicationvmwarevddk.html
+      - page: 'Veeam vPower NFS Service'
+        url: /packages/veeambackupandreplicationvpowernfs.html
+      - page: 'Veeam VSS Hardware Provider Service'
+        url: /packages/veeambackupandreplicationvsshardwareprovider.html
+      - page: 'Veeam Backup VSS Integration Service'
+        url: /packages/veeambackupandreplicationvssintegration.html
+      - page: 'Veeam Backup & Replication Web UI'
+        url: /packages/veeambackupandreplicationwebui.html
+      - page: 'Veeam Backup & Replication Plug-In for Xen'
+        url: /packages/veeambackupandreplicationxenplugin.html
+      - page: 'Veeam Backup & Replication Plug-In for Xen UI Extension'
+        url: /packages/veeambackupandreplicationxenpluginui.html
       - page: 'Veeam Backup for Microsoft 365'
         url: /packages/veeambackupformicrosoft365.html
       - page: 'Veeam Backup for Microsoft 365 Console'
@@ -379,8 +487,14 @@ toc:
         url: /packages/veeamexplorerformicrosoftteamsm365.html
       - page: '[Deprecated] Veeam Explorer for Microsoft Teams for Microsoft o365'
         url: /packages/veeamexplorerformicrosoftteamso365.html
+      - page: 'Veeam Explorer for MongoDB'
+        url: /packages/veeamexplorerformongodb.html
       - page: 'Veeam Explorer for Oracle'
         url: /packages/veeamexplorerfororacle.html
+      - page: 'Veeam Explorer for PostgreSQL'
+        url: /packages/veeamexplorerforpostgresql.html
+      - page: 'Veeam Explorer for SAP HANA'
+        url: /packages/veeamexplorerforsaphana.html
       - page: 'Veeam ONE Agent'
         url: /packages/veeamoneagent.html
       - page: 'Veeam ONE Caching Service'

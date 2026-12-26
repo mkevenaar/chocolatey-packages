@@ -1,86 +1,109 @@
-﻿$ErrorActionPreference = 'Stop';
-$toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
+﻿$ErrorActionPreference = 'Stop'
+$toolsDir = $PSScriptRoot
 
 $isoPackageName = 'veeam-backup-and-replication-iso'
-$scriptPath = $(Split-Path -parent $MyInvocation.MyCommand.Definition)
-$commonPath = $(Split-Path -parent $(Split-Path -parent $scriptPath))
-$filename = 'VeeamBackup&Replication_11.0.1.1261_20211005.iso'
-$installPath = Join-Path  (Join-Path $commonPath $isoPackageName) $filename
-
-$fileLocation = 'Catalog\VeeamBackupCatalog64.msi'
-$updateFileVersion = ($filename -replace 'VeeamBackup&Replication_' -replace '.iso').ToLower()
-$updateFileLocation = "Updates\veeam_backup_$($updateFileVersion)_setup.exe"
+$commonPath = Split-Path -Parent (Split-Path -Parent $toolsDir)
+$isoPackagePath = Join-Path $commonPath $isoPackageName
+$filename = 'VeeamBackup&Replication_13.2.0.193_20261126.iso'
+$installPath = Join-Path $isoPackagePath $filename
+if (-not (Test-Path -LiteralPath $installPath -PathType Leaf)) {
+  throw "Unable to locate '$installPath'. Ensure dependency '$isoPackageName' is installed."
+}
 
 $pp = Get-PackageParameters
-
-$silentArgs = ""
-
-if ($pp.catalogLocation) {
-  $silentArgs += " VM_CATALOGPATH=`"$($pp.catalogLocation)`""
-  if(!(Test-Path -Path $pp.catalogLocation )){
-    New-Item -Path $pp.catalogLocation -ItemType Directory
+$parameterValidationRules = @{
+  catalogLocation = 'Path'
+  port            = 'TcpPort'
+  username        = 'String'
+  password        = 'String'
+  create          = 'Boolean'
+}
+$parameterDependencies = @(
+  @{ Parameter = 'username'; Requires = @('password') }
+  @{ Parameter = 'password'; Requires = @('username') }
+  @{
+    Parameter = 'create'
+    Value     = '1'
+    Requires  = @('username', 'password')
+    Rules     = @{ username = 'UnqualifiedUsername' }
   }
-}
+)
+Invoke-PackageParameterValidation -Parameters $pp -Rules $parameterValidationRules -Dependencies $parameterDependencies
 
-if ($pp.port) {
-  $silentArgs += " VBRC_SERVICE_PORT=$($pp.port)"
-}
+$silentArgs = New-Object System.Collections.Generic.List[string]
+$serviceUser = $null
+$serviceAccountType = '1'
 
 if ($pp.username) {
-  $computername = $env:computername
-  $fulluser = $pp.username
-  if ($pp.username -notmatch "\\") {
-    $fulluser = "$($computername)\$($pp.username)"
+  $serviceAccountType = '2'
+  $serviceUser = $pp.username
+  if ($serviceUser -notmatch '[\\@]') {
+    $serviceUser = "$env:COMPUTERNAME\$serviceUser"
   }
-  if(-not $pp.password) {
-    throw 'Password is required when setting a username...'
-  }
-  if ($pp.create) {
-    if ($pp.username -match "\\") {
-      throw "Only local users can be created"
-    }
-
-    if (Get-WmiObject -Class Win32_UserAccount | Where-Object {$_.Name -eq $pp.username}) {
-      Write-Warning "The local user already exists, not creating again"
-    } else {
-      net user $pp.username $pp.password /add /PASSWORDCHG:NO
-      wmic UserAccount where ("Name='{0}'" -f $pp.username) set PasswordExpires=False
-      net localgroup "Administrators" $pp.username /add    }
-  }
-  $silentArgs += " VBRC_SERVICE_USER=`"$($fulluser)`" VBRC_SERVICE_PASSWORD=`"$($pp.password)`""
 }
 
+if ($pp.catalogLocation) {
+  if (-not (Test-Path -LiteralPath $pp.catalogLocation -PathType Container)) {
+    New-Item -ItemType Directory -Path $pp.catalogLocation -Force | Out-Null
+  }
+  Add-SilentArgument -Buffer $silentArgs -Value ('VM_CATALOGPATH="{0}"' -f $pp.catalogLocation)
+}
+if ($pp.ContainsKey('port')) {
+  Add-SilentArgument -Buffer $silentArgs -Value ('VBRC_SERVICE_PORT={0}' -f [int]$pp.port)
+}
+
+if ($pp.create -eq '1') {
+  if (Get-LocalUser -Name $pp.username -ErrorAction SilentlyContinue) {
+    Write-Warning 'The local user already exists.'
+  }
+  else {
+    $password = ConvertTo-SecureString -String $pp.password -AsPlainText -Force
+    $localUser = New-LocalUser -Name $pp.username -Password $password -PasswordNeverExpires
+    Add-LocalGroupMember -SID 'S-1-5-32-544' -Member $localUser
+  }
+}
+
+Add-SilentArgument -Buffer $silentArgs -Value "VBRC_SERVICE_ACCOUNT_TYPE=$serviceAccountType"
+if ($serviceUser) {
+  Add-SilentArgument -Buffer $silentArgs -Value ('VBRC_SERVICE_USER="{0}"' -f $serviceUser)
+}
+if ($pp.password) {
+  Add-SilentArgument -Buffer $silentArgs -Value ('VBRC_SERVICE_PASSWORD="{0}"' -f $pp.password)
+}
+
+Add-SilentArgument -Buffer $silentArgs -Value 'ACCEPT_EULA=1'
+Add-SilentArgument -Buffer $silentArgs -Value 'ACCEPT_LICENSING_POLICY=1'
+Add-SilentArgument -Buffer $silentArgs -Value 'ACCEPT_THIRDPARTY_LICENSES=1'
+Add-SilentArgument -Buffer $silentArgs -Value 'ACCEPT_REQUIRED_SOFTWARE=1'
+Add-SilentArgument -Buffer $silentArgs -Value 'VM_BACKUP_WIZARD=1'
+Add-SilentArgument -Buffer $silentArgs -Value 'REBOOT=ReallySuppress'
+Add-SilentArgument -Buffer $silentArgs -Value '/qn /norestart'
+Add-SilentArgument -Buffer $silentArgs -Value "/l*v `"$env:TEMP\$env:ChocolateyPackageName.$env:ChocolateyPackageVersion.log`""
+
 $packageArgs = @{
-  packageName    = $env:ChocolateyPackageName
-  isoFile        = $installPath
-  softwareName  = 'Veeam Backup Catalog*'
-  file           = $fileLocation
-  fileType       = 'msi'
-  silentArgs     = "$($silentArgs) ACCEPTEULA=YES ACCEPT_THIRDPARTY_LICENSES=1 /qn /norestart /l*v `"$env:TEMP\$env:ChocolateyPackageName.$env:ChocolateyPackageVersion.log`""
-  validExitCodes = @(0,1638,1641,3010) #1638 was added to allow updating when an newer version is already installed.
-  destination    = $toolsDir
+  PackageName    = $env:ChocolateyPackageName
+  IsoFile        = $installPath
+  SoftwareName   = 'Veeam Backup Catalog*'
+  File           = 'Catalog\VeeamBackupCatalog64.msi'
+  FileType       = 'msi'
+  SilentArgs     = $silentArgs -join ' '
+  ValidExitCodes = @(0, 1638, 1641, 3010)
+  Destination    = $toolsDir
 }
 
 Install-ChocolateyIsoInstallPackage @packageArgs
 
-# An update file is provided in the ISO. This should be executed after
-# the installation of the software.
-# This update file contains an update to all available software on the
-# ISO and should be executed After each installation.
-#
-# This should be in a seperate package, but you can't trigger / force a
-# dependency after the installation Therefore I need to trigger it this way.
-If ($filename -Match "Update") {
-  $updatePackageArgs = @{
-    packageName    = $env:ChocolateyPackageName
-    isoFile        = $installPath
-    softwareName   = $packageArgs['softwareName']
-    file           = $updateFileLocation
-    fileType       = 'exe'
-    silentArgs     = "VBR_AUTO_UPGRADE=1 /silent /noreboot /log `"$env:TEMP\$env:ChocolateyPackageName.$env:ChocolateyPackageVersion.log`""
-    validExitCodes = @(0,1641,3010)
-    destination    = $toolsDir
-  }
-
-  Install-ChocolateyIsoInstallPackage @updatePackageArgs
+$patchLog = "$env:TEMP\$env:ChocolateyPackageName.$env:ChocolateyPackageVersion.patch.log"
+$patchArgs = @{
+  PackageName      = $packageArgs.PackageName
+  IsoFile          = $installPath
+  SettingsFile     = Get-ChocolateyIsoFile -IsoFile $installPath -FilePath 'Setup\VBRSettings.xml' -Destination $toolsDir -DisableLogging
+  SilentArgs       = "/qn /norestart /l*v `"$patchLog`""
+  ExeSilentArgs    = "/silent /noreboot /log `"$patchLog`""
+  ValidExitCodes   = $packageArgs.ValidExitCodes
+  Destination      = $toolsDir
+  ProductName      = 'Catalog'
+  DisallowMsiPatch = $true
 }
+
+Install-VeeamIsoPatchIfNeeded @patchArgs | Out-Null

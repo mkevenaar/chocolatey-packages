@@ -6,7 +6,7 @@ Import-Module Chocolatey-AU
 function global:au_SearchReplace {
   @{
     "$($Latest.PackageName).nuspec" = @{
-      "(^.+version=`")(\[.*\])(`".+$)"                   = "`$1[$($Latest.Version)]`$3"
+      '(^\s*<dependency id="veeam-backup-and-replication-iso" version=")[^"]*(".*$)' = "`${1}[$($Latest.Version)]`${2}"
       "(?i)(^\s*\<releaseNotes\>).*(\<\/releaseNotes\>)" = "`${1}$($Latest.ReleaseNotes)`${2}"
     }
     'tools\chocolateyInstall.ps1' = @{
@@ -18,4 +18,4 @@ function global:au_SearchReplace {
 # Left empty intentionally to override BeforeUpdate
 function global:au_BeforeUpdate { }
 
-update -ChecksumFor none
+Update-Package -ChecksumFor none

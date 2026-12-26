@@ -1,7 +1,7 @@
 # Veeam Backup & Replication Server
 
 <img
-  src="https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@3b43537c8f99e1ea08563dbe1587c158c4f52e3c/icons/veeam-backup-and-replication-server.png"
+  src="https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@6eb0335e3c55dc98da74666043bb674fa3a1a139/icons/veeam-backup-and-replication-server.png"
   alt="Package icon"
   width="32" height="32"/>
 
@@ -46,62 +46,53 @@ protection for ALL workloads — virtual, physical and cloud-based workloads. Wi
 a single console, achieve fast, flexible and reliable backup, recovery and
 replication of all applications and data.
 
-**NOTE** You do have to install a SQL Server before you can use this package.
+This package installs the backup server MSI. Before installation, provision a
+supported PostgreSQL or Microsoft SQL Server instance and review the
+[backup server requirements](https://helpcenter.veeam.com/docs/vbr/userguide/system_requirements_backup_server.html).
+
+The Windows backup server coordinates jobs and records configuration and session
+history in its database. It manages resources such as proxies and repositories,
+while operators can connect from a separate Windows console.
+[Veeam backup infrastructure](https://helpcenter.veeam.com/docs/vbr/userguide/backup_architecture.html)
 
 #### Package Parameters
 
 To have choco remember parameters on upgrade, be sure to set
 `choco feature enable -n=useRememberedArgumentsForUpgrades`.
 
-This package accepts a lot of parameters. Some of them are required the
-installation. For the full list of parameters, please have a look at the
-[documentation](https://github.com/mkevenaar/chocolatey-packages/blob/master/automatic/veeam-backup-and-replication-server/PARAMETERS.md)
+See the
+[package parameters](https://github.com/mkevenaar/chocolatey-packages/blob/master/automatic/veeam-backup-and-replication-server/PARAMETERS.md)
+for database, service account, license, and port settings.
 
-- `/nfsDatastoreLocation` - Specifies the vPower cache folder to which the write
-  cache will be stored. By default, Veeam Backup & Replication uses the folder
-  on a volume with the maximum amount of free space, for example,
-  C:\ProgramData\Veeam\Backup\NfsDatastore\.
-- `/backupPort` - Specifies a TCP port that will be used by the Veeam Backup
-  Service. By default, port number 9392 is used.
-- `/mountserverPort` - Specifies a port used for communication between the mount
-  server and the backup server. By default, port 9401 is used.
-- `/licenseFile` - Specifies a full path to the license file. If you do not
-  specify this parameter, Veeam Backup & Replication will operate in the
-  Community Edition mode.
-- `/sqlServer` - Specifies a Microsoft SQL server and instance on which the
-  configuration database will be deployed. By default, Veeam Backup &
-  Replication uses the `(local)\VEEAMSQL2012` server for machines running
-  Microsoft Windows 7, Microsoft Windows Server 2008 or Microsoft Windows Server
-  2008 R2, and `(local)\VEEAMSQL2016` for machines running Microsoft Windows
-  Server 2012 or later.
-- `/sqlDatabase` - Specifies a name for the configuration database. By default,
-  the configuration database is deployed with the `VeeamBackup` name.
-- `/sqlAuthentication` - Specifies if you want to use the SQL Server
-  authentication mode to connect to the Microsoft SQL Server where the Veeam
-  Backup & Replication configuration database is deployed. Specify if you want
-  to use the SQL Server authentication mode. If you do not specify this
-  parameter, Veeam Backup & Replication will connect to the Microsoft SQL Server
-  in the Microsoft Windows authentication mode.
-- `/sqlUsername` - This parameter must be used if you have specified the
-  /sqlAuthentication parameter. Specifies a LoginID to connect to the Microsoft
-  SQL Server in the SQL Server authentication mode.
-- `/sqlPassword` - This parameter must be used if you have specified the
-  /sqlAuthentication parameter. Specifies a password to connect to the Microsoft
-  SQL Server in the SQL Server authentication mode.
-- `/username` - Specifies the account under which the Veeam Backup Service will
-  run. The account must have full control NTFS permissions on the VBRCatalog
-  folder where index files are stored and the Database owner rights for the
-  configuration database on the Microsoft SQL Server where the configuration
-  database is deployed. If you do not specify this parameter, the Veeam Backup
-  Service will run under the Local System account.
-- `/password` - This parameter must be used if you have specified the /username
-  parameter. Specifies a password for the account under which the Veeam Backup
-  Service will run.
-- `/create` - Create the requested user on this machine, this user will be added
-  to the local Administrators group.
+| Parameter | Description |
+| --- | --- |
+| `/installDir` | Installation directory. Veeam's documented default is `%ProgramFiles%\Veeam\Backup and Replication`. |
+| `/licenseFile` | Path to an existing license file. Omit it to keep the current license, or use `0` for Community Edition. |
+| `/licenseAutoUpdate` | Enable automatic license renewal and usage reporting. Defaults to on. |
+| `/backupPort` | TCP port for the Veeam Backup Service. Defaults to `9392`. |
+| `/restServicePort` | TCP port for the Veeam REST API. Defaults to `9419`. |
+| `/reverseProxyPort` | TCP port for the Veeam reverse proxy. Defaults to `443`. |
+| `/sqlServer` | Existing database endpoint. Use `HOST:PORT` for PostgreSQL, or `SERVER\INSTANCE` for Microsoft SQL Server. Veeam's default PostgreSQL endpoint is `localhost:5432`. With this parameter alone, the package selects Microsoft SQL Server for compatibility with existing installs. |
+| `/sqlEngine` | Select `1` for PostgreSQL or `0` for Microsoft SQL Server. Requires `/sqlServer`. |
+| `/sqlDatabase` | Configuration database name. Defaults to `VeeamBackup`. |
+| `/sqlAuthentication` | Enable database credentials. Veeam defaults to Windows authentication. Enabling this option requires `/sqlUsername` and `/sqlPassword`. |
+| `/sqlUsername`, `/sqlPassword` | Supply both login credentials. Supplying both enables database credentials unless `/sqlAuthentication` is set explicitly. |
+| `/username`, `/password` | Supply both to run the Veeam Backup Service as a custom account. A fresh setup defaults to LocalSystem. Use a qualified account for a domain user. |
+| `/create` | Create the local service account and add it to the local Administrators group. Requires an unqualified `/username` and `/password`. Defaults to off. |
+| `/checkUpdates` | Check for new Veeam versions and updates. Defaults to on. |
 
-Example:
-`choco install veeam-backup-and-replication-server --params "/port:9000 /nfsDatastoreLocation:D:\ProgramData\Veeam\Backup\NfsDatastore\"`
+Boolean options accept a bare switch to enable them, or `1`, `0`, `true`,
+`false`, `yes`, and `no`. Ports accept integers from `1` through `65535`.
+
+The legacy `/nfsDatastoreLocation` and `/mountserverPort` settings should be
+configured in Veeam after installation.
+
+Example
+`choco install veeam-backup-and-replication-server --params "'/sqlEngine:1 /sqlServer:db.example.net:5432 /backupPort:9392'"`
+
+See the
+[Veeam Help Center configuration parameters](https://helpcenter.veeam.com/docs/vbr/userguide/silent_mode_vbr.html#configuration-parameters).
+The ISO answer file supplies the reverse proxy port default.
 **Please Note**: This is an automatically updated package. If you find it is
 out of date by more than a day or two, please contact the maintainer(s) and
 let them know

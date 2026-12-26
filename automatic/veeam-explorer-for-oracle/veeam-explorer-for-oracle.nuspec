@@ -36,15 +36,15 @@ This is a nuspec. It mostly adheres to https://docs.nuget.org/create/Nuspec-Refe
     <authors>Veeam Software Group GmbH</authors>
     <!-- projectUrl is required for the community feed -->
     <projectUrl>http://www.veeam.com/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@d2b72044aa2db02988a4b0cf809ad1ea309f4d0c/icons/veeam-explorer-for-oracle.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@cf7a2e4f0409390349289d4e086be5a83c0cebb0/icons/veeam-explorer-for-oracle.png</iconUrl>
     <!-- copyright is usually years and software vendor, but not required for internal feeds -->
     <copyright>Veeam Software Group GmbH</copyright>
     <tags>veeam-explorer-for-oracle vbr veeam explorer oracle admin</tags>
-    <releaseNotes>https://www.veeam.com/veeam_backup_11_0_release_notes_rn.pdf</releaseNotes>
+    <releaseNotes>https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html</releaseNotes>
     <licenseUrl>https://www.veeam.com/eula.html</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <packageSourceUrl>https://github.com/mkevenaar/chocolatey-packages/tree/master/automatic/veeam-explorer-for-oracle</packageSourceUrl>
-    <docsUrl>https://www.veeam.com/oracle-backup-recovery-explorer.html</docsUrl>
+    <docsUrl>https://helpcenter.veeam.com/docs/vbr/userguide/application_backups_restore_with_explorer.html</docsUrl>
     <mailingListUrl>https://forums.veeam.com/</mailingListUrl>
     <summary>Veeam Backup &amp; Replication explorer for Oracle</summary>
     <description><![CDATA[## Exit when reboot detected
@@ -55,6 +55,8 @@ When installing / upgrading these packages, I would like to advise you to enable
 
 Veeam® Explorer™ for Oracle delivers low recovery time objectives (RTOs) and recovery point objectives (RPOs) with agentless transaction log backup and transaction-level recovery of Oracle databases — so you can restore your Oracle database to a precise point in time, even to a specific database transaction.
 
+Open an Oracle backup from the Windows console and select the database and restore point. Veeam also supports recovery of Oracle RMAN plug-in backups from supported repositories. [Veeam database restore guide](https://helpcenter.veeam.com/docs/vbr/userguide/application_backups_restore_with_explorer.html)
+
 **Please Note**: This is an automatically updated package. If you find it is
 out of date by more than a day or two, please contact the maintainer(s) and
 let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) that the package is no longer updating correctly.
@@ -63,9 +65,11 @@ let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) th
 
     <!-- Specifying dependencies and version ranges? https://docs.nuget.org/create/versioning#specifying-version-ranges-in-.nuspec-files -->
     <dependencies>
-      <dependency id="veeam-backup-and-replication-iso" version="[11.0.1.1261]" />
-      <dependency id="veeam-backup-and-replication-console" version="[11.0.1.1261]" />
+      <dependency id="veeam-backup-and-replication-iso" version="[13.2.0.193]" />
       <dependency id="chocolatey-isomount.extension" version="1.1.0" />
+      <dependency id="veeam.extension" version="1.2.0" />
+      <dependency id="veeam-backup-and-replication-console" version="[13.2.0.193]" />
+      <dependency id="dotnet-10.0-desktopruntime" version="10.0.15" />
     </dependencies>
 
     <!--<provides>NOT YET IMPLEMENTED</provides>-->

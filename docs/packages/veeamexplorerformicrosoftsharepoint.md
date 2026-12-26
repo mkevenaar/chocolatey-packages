@@ -1,7 +1,7 @@
 # Veeam Explorer for Microsoft SharePoint
 
 <img
-  src="https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@d6096419fdf74c99b79b968a6f89c2e2a90d97ea/icons/veeam-explorer-for-microsoft-sharepoint.png"
+  src="https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@10e7dd7489ba3afad0a95d09a313cb9b72b4ee29/icons/veeam-explorer-for-microsoft-sharepoint.png"
   alt="Package icon"
   width="32" height="32"/>
 
@@ -46,6 +46,11 @@ applications for performing granular recovery and eDiscovery. Veeam® turns this
 around with Veeam Explorer™ for Microsoft SharePoint, which is a free tool that
 enables fast, easy restores of SharePoint sites, documents, libraries and lists;
 all with no agents to manage and no additional licenses to buy
+
+Launch the Explorer from a SharePoint restore point in the Veeam Console. Some
+recovery workflows require a staging Microsoft SQL Server that can mount the
+SharePoint content database.
+[Veeam application requirements](https://helpcenter.veeam.com/docs/vbr/userguide/platform_support_applications.html)
 
 **Please Note**: This is an automatically updated package. If you find it is
 out of date by more than a day or two, please contact the maintainer(s) and
