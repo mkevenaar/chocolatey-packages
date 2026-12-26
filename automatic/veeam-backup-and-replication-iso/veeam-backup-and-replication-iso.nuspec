@@ -35,16 +35,16 @@ This is a nuspec. It mostly adheres to https://docs.nuget.org/create/Nuspec-Refe
     <title>Veeam Backup &amp; Replication ISO downloader</title>
     <authors>Veeam Software Group GmbH</authors>
     <!-- projectUrl is required for the community feed -->
-    <projectUrl>http://www.veeam.com/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@c47bdf43fc57a640b409a821fead080042245a3f/icons/veeam-backup-and-replication-iso.png</iconUrl>
+    <projectUrl>https://www.veeam.com</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mkevenaar/chocolatey-packages@6ecae770484ca56a47b75f208af3d42b68b23760/icons/veeam-backup-and-replication-iso.png</iconUrl>
     <!-- copyright is usually years and software vendor, but not required for internal feeds -->
     <copyright>Veeam Software Group GmbH</copyright>
     <tags>veeam-backup-and-replication vbr veeam backup replication admin</tags>
-    <releaseNotes>https://www.veeam.com/veeam_backup_11_0_release_notes_rn.pdf</releaseNotes>
+    <releaseNotes>https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html</releaseNotes>
     <licenseUrl>https://www.veeam.com/eula.html</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <packageSourceUrl>https://github.com/mkevenaar/chocolatey-packages/tree/master/automatic/veeam-backup-and-replication-iso</packageSourceUrl>
-    <docsUrl>https://helpcenter.veeam.com/docs/backup/vsphere/overview.html</docsUrl>
+    <docsUrl>https://helpcenter.veeam.com/docs/vbr/userguide/installation.html</docsUrl>
     <mailingListUrl>https://forums.veeam.com/</mailingListUrl>
     <summary>Veeam Backup &amp; Replication ISO file</summary>
     <description><![CDATA[## Exit when reboot detected
@@ -55,30 +55,26 @@ When installing / upgrading these packages, I would like to advise you to enable
 
 Veeam® Backup & Replication™ is a backup solution developed for VMware vSphere and Microsoft Hyper-V virtual environments. Veeam Backup & Replication provides a set of features for performing data protection and disaster recovery tasks.
 
-This package is used as a dependency by other Chocolatey packages. To install any of the tools, please use one of the other packages.
+This helper package downloads the Veeam Backup & Replication Windows installation ISO. To install Veeam components, use their Chocolatey packages.
 
+The package verifies the download against the SHA-256 checksum published by Veeam. Component packages reuse this local image and mount it when their installer needs a file. [Veeam release and media information](https://www.veeam.com/kb4738)
+
+- [Veeam Backup & Replication Server](https://community.chocolatey.org/packages/veeam-backup-and-replication-server)
 - [Veeam Backup & Replication Console](https://community.chocolatey.org/packages/veeam-backup-and-replication-console)
+- [Veeam Backup Catalog](https://community.chocolatey.org/packages/veeam-backup-and-replication-catalog)
+- [Veeam Backup Enterprise Manager](https://community.chocolatey.org/packages/veeam-backup-and-replication-enterprise-manager)
 - [Veeam Explorer for Microsoft Active Directory](https://community.chocolatey.org/packages/veeam-explorer-for-microsoft-active-directory)
 - [Veeam Explorer for Microsoft Exchange](https://community.chocolatey.org/packages/veeam-explorer-for-microsoft-exchange)
 - [Veeam Explorer for Microsoft SharePoint](https://community.chocolatey.org/packages/veeam-explorer-for-microsoft-sharepoint)
 - [Veeam Explorer for Microsoft SQL Server](https://community.chocolatey.org/packages/veeam-explorer-for-microsoft-sql-server)
 - [Veeam Explorer for Oracle](https://community.chocolatey.org/packages/veeam-explorer-for-oracle)
-- And more to come.
+- [Veeam Backup & Replication Management](https://community.chocolatey.org/packages/veeam-backup-and-replication-management)
 
 **Please Note**: This is an automatically updated package. If you find it is
 out of date by more than a day or two, please contact the maintainer(s) and
 let them know [here](https://github.com/mkevenaar/chocolatey-packages/issues) that the package is no longer updating correctly.
 ]]></description>
     <!-- =============================== -->
-
-    <!-- Specifying dependencies and version ranges? https://docs.nuget.org/create/versioning#specifying-version-ranges-in-.nuspec-files -->
-    <!--<dependencies>
-      <dependency id="" version="__MINIMUM_VERSION__" />
-      <dependency id="" version="[__EXACT_VERSION__]" />
-      <dependency id="" version="[_MIN_VERSION_INCLUSIVE, MAX_VERSION_INCLUSIVE]" />
-      <dependency id="" version="[_MIN_VERSION_INCLUSIVE, MAX_VERSION_EXCLUSIVE)" />
-      <dependency id="" />
-    </dependencies>-->
 
     <!--<provides>NOT YET IMPLEMENTED</provides>-->
     <!--<conflicts>NOT YET IMPLEMENTED</conflicts>-->

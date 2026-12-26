@@ -1,16 +1,21 @@
 ﻿$ErrorActionPreference = 'Stop';
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
-$url = 'https://download2.veeam.com/VBR/v11/VeeamBackup&Replication_11.0.1.1261_20211005.iso'
-$checksum = '760e117fca61ca350b43ba9d2b99c76556e99ac0ae02b689022f381ee60b6e6e'
+$url = 'https://download2.veeam.com/VBR/v13/VeeamBackup&Replication_13.2.0.193_20261126.iso'
+$checksum = 'a5d5cf16d02899c4c3294eb881368f8c7ec09e9899ab5994d1a56d2853234ee3'
 $checksumType = 'sha256'
 
-$filename = 'VeeamBackup&Replication_11.0.1.1261_20211005.iso'
+$filename = 'VeeamBackup&Replication_13.2.0.193_20261126.iso'
 $packagePath = $(Split-Path -parent $toolsDir)
 $installPath = Join-Path $packagePath $filename
 
-#cleanup any old ISO files from previous versions
-Get-ChildItem $packagePath\*.iso | Where-Object Name -NotMatch $filename | ForEach-Object { Remove-Item $_ -ea 0; if (Test-Path $_) { Set-Content "$_.ignore" } }
+# Clean up ISO files from previous versions.
+Get-ChildItem -LiteralPath $packagePath -Filter '*.iso' -File | Where-Object Name -NE $filename | ForEach-Object {
+  Remove-Item -LiteralPath $_.FullName -ErrorAction SilentlyContinue
+  if (Test-Path -LiteralPath $_.FullName) {
+    Set-Content -LiteralPath "$($_.FullName).ignore" -Value ''
+  }
+}
 
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
