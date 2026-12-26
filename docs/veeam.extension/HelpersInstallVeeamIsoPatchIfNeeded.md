@@ -21,6 +21,8 @@ Install-VeeamIsoPatchIfNeeded `
   [-ValidExitCodes <Object>] `
   -Destination <String> `
   -ProductName <String> `
+  [-ExeSilentArgs <String>] `
+  [-DisallowMsiPatch] `
   [-IgnoredArguments <Object[]>] [<CommonParameters>]
 ```
 
@@ -149,13 +151,37 @@ Product node name in the settings XML to evaluate for a patch.
 | Default Value | |
 | Accept Pipeline Input? | false |
 
-### -IgnoredArguments [&lt;Object[]&gt;]
+### -ExeSilentArgs [&lt;String&gt;]
+
+Optional arguments to use for EXE patches instead of SilentArgs.
 
 | Property | Value |
 | -------- | ----- |
 | Aliases | |
 | Required? | false |
 | Position? | 8 |
+| Default Value | |
+| Accept Pipeline Input? | false |
+
+### -DisallowMsiPatch
+
+Fail if the selected patch is a separate MSI installer.
+
+| Property | Value |
+| -------- | ----- |
+| Aliases | |
+| Required? | false |
+| Position? | named |
+| Default Value | False |
+| Accept Pipeline Input? | false |
+
+### -IgnoredArguments [&lt;Object[]&gt;]
+
+| Property | Value |
+| -------- | ----- |
+| Aliases | |
+| Required? | false |
+| Position? | 9 |
 | Default Value | |
 | Accept Pipeline Input? | false |
 

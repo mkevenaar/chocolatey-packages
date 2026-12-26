@@ -15,7 +15,10 @@ function Invoke-PackageParameterValidation {
 
 .PARAMETER Rules
   Hashtable mapping parameter names to rule types. Supported types:
-  ZeroOrOne, ZeroOneOrTwo, OneOrTwo, Path, String, Integer, Boolean.
+  ZeroOrOne, ZeroOneOrTwo, OneOrTwo, Path, String, Integer, Boolean, TcpPort,
+  UnqualifiedUsername.
+  TcpPort accepts integers from 1 through 65535. UnqualifiedUsername accepts
+  a non-empty username without a domain or computer name.
 
 .PARAMETER RequiredParameters
   Names of package parameters that must be supplied with a non-empty value.
@@ -23,7 +26,8 @@ function Invoke-PackageParameterValidation {
 .PARAMETER Dependencies
   Dependency rules for conditionally required parameters. Each rule is a
   hashtable with Parameter and Requires keys. An optional Value key limits the
-  rule to the specified normalized parameter value.
+  rule to the specified normalized parameter value. An optional Rules hashtable
+  applies additional validation after the dependency's required parameters are checked.
 
 .EXAMPLE
   >
@@ -102,15 +106,21 @@ function Invoke-PackageParameterValidation {
           throw "Package parameter '$name' must contain a valid path."
         }
       }
-      'string' {
+      { $_ -in 'string', 'unqualifiedusername' } {
         if ([string]::IsNullOrWhiteSpace($trimmedValue)) {
           throw "Package parameter '$name' must be a non-empty string."
         }
+        if ($_ -eq 'unqualifiedusername' -and $trimmedValue -match '[\\@]') {
+          throw "Package parameter '$name' must be an unqualified local username."
+        }
       }
-      'integer' {
+      { $_ -in 'integer', 'tcpport' } {
         $parsedValue = 0
         if (-not [int]::TryParse($trimmedValue, [ref]$parsedValue)) {
           throw "Package parameter '$name' must be a valid integer."
+        }
+        if ($_ -eq 'tcpport' -and ($parsedValue -lt 1 -or $parsedValue -gt 65535)) {
+          throw "Package parameter '$name' must be between 1 and 65535."
         }
       }
       'boolean' {
@@ -170,6 +180,10 @@ function Invoke-PackageParameterValidation {
         $condition += " with value '$($dependency.Value)'"
       }
       throw "$condition requires package parameter(s): $($missingParameters -join ', ')."
+    }
+
+    if ($dependency.ContainsKey('Rules')) {
+      Invoke-PackageParameterValidation -Parameters $Parameters -Rules $dependency.Rules
     }
   }
 }

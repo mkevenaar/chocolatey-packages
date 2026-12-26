@@ -13,7 +13,7 @@ Add as a dependency in your package nuspec:
 
 ```xml
 <dependencies>
-  <dependency id="veeam.extension" version="1.1.0" />
+  <dependency id="veeam.extension" version="1.2.0" />
 </dependencies>
 ```
 
@@ -71,9 +71,9 @@ Install-VeeamIsoPatchIfNeeded `
 
 ### Functions
 
-- `Invoke-PackageParameterValidation`: Validates required and dependent
-  parameters and normalizes values based on simple rule types (ZeroOrOne,
-  ZeroOneOrTwo, OneOrTwo, Path, String, Integer, Boolean).
+- `Invoke-PackageParameterValidation` checks required and dependent parameters
+  and normalizes values using rules such as `Boolean`, `TcpPort`, and
+  `UnqualifiedUsername`.
 - `Add-SilentArgument`: Adds trimmed installer arguments to a `List[string]`
   when non-empty.
 - `Install-VeeamIsoPatchIfNeeded`: Reads a Veeam settings XML to find

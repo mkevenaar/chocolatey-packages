@@ -21,6 +21,12 @@ function Install-VeeamIsoPatchIfNeeded {
 .PARAMETER SilentArgs
   Arguments passed to the installer. Applied to MSI/MSP/EXE installers as appropriate.
 
+.PARAMETER ExeSilentArgs
+  Optional arguments to use for EXE patches instead of SilentArgs.
+
+.PARAMETER DisallowMsiPatch
+  Fail if the selected patch is a separate MSI installer.
+
 .PARAMETER ValidExitCodes
   Array of exit codes indicating success. Defaults to @(0).
 
@@ -53,6 +59,8 @@ function Install-VeeamIsoPatchIfNeeded {
     [parameter(Mandatory=$false)] $ValidExitCodes = @(0),
     [parameter(Mandatory=$true)][string] $Destination,
     [parameter(Mandatory=$true)][string] $ProductName,
+    [parameter(Mandatory=$false)][string] $ExeSilentArgs,
+    [parameter(Mandatory=$false)][switch] $DisallowMsiPatch,
     [parameter(ValueFromRemainingArguments = $true)][Object[]] $IgnoredArguments
   )
 
@@ -126,12 +134,18 @@ function Install-VeeamIsoPatchIfNeeded {
   }
 
   $patchFilePath = $selectedPatch.Package
-  Write-Host "Applying $($selectedPatch.Scope.ToLowerInvariant()) patch '$patchFilePath' for product '$ProductName'."
   $fileType = [System.IO.Path]::GetExtension($patchFilePath).TrimStart('.').ToLowerInvariant()
   if ([string]::IsNullOrWhiteSpace($fileType)) {
     throw "Could not determine installer type for patch '$patchFilePath'."
   }
+  if ($DisallowMsiPatch -and $fileType -eq 'msi') {
+    throw "Patch '$patchFilePath' is a separate MSI installer."
+  }
+  if ($fileType -eq 'exe' -and $PSBoundParameters.ContainsKey('ExeSilentArgs')) {
+    $silentArgs = $ExeSilentArgs
+  }
 
+  Write-Host "Applying $($selectedPatch.Scope.ToLowerInvariant()) patch '$patchFilePath' for product '$ProductName'."
   if (Test-Path -LiteralPath $IsoFile -PathType Leaf) {
     Install-ChocolateyIsoInstallPackage -PackageName $PackageName `
                                         -IsoFile $IsoFile `

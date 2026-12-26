@@ -79,7 +79,10 @@ are updated in place when trimmed or normalized.
 ### -Rules &lt;Hashtable&gt;
 
 Hashtable mapping parameter names to rule types. Supported types:
-ZeroOrOne, ZeroOneOrTwo, OneOrTwo, Path, String, Integer, Boolean.
+ZeroOrOne, ZeroOneOrTwo, OneOrTwo, Path, String, Integer, Boolean, TcpPort,
+UnqualifiedUsername.
+TcpPort accepts integers from 1 through 65535. UnqualifiedUsername accepts
+a non-empty username without a domain or computer name.
 
 | Property | Value |
 | -------- | ----- |
@@ -105,7 +108,9 @@ Names of package parameters that must be supplied with a non-empty value.
 
 Dependency rules for conditionally required parameters. Each rule is a
 hashtable with Parameter and Requires keys. An optional Value key limits the
-rule to the specified normalized parameter value.
+rule to the specified normalized parameter value. An optional Rules hashtable
+applies additional validation after the dependency's required parameters are
+checked.
 
 | Property | Value |
 | -------- | ----- |
