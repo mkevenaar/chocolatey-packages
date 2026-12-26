@@ -13,6 +13,7 @@
 - The package's own `<metadata><version>` is the only `.nuspec` field that must remain unchanged for an existing package. For a new package, initialize it to `0.0`. Do not retain or commit AU-generated changes to this value.
 - In case the package is a stream, the packages JSON file should stay unchanged or an empty JSON file should be created.
 - Edit other `.nuspec` fields as needed, including static metadata and dependencies. Regenerate fields owned by AU through the updater. Dependency `version` attributes are not the package's own `<metadata><version>`.
+- Point the `<docsUrl>` field in each `.nuspec` to human-readable documentation for the application.
 - Never statically define package versions in `update.ps1`. Derive versions from upstream metadata or fail/ignore when the upstream source cannot provide one.
 - If an AU run changes the package's own `<metadata><version>` during validation, restore its original value (or `0.0` for a new package) before finishing and report that AU generated the change. Keep other relevant AU-generated updates.
 - If the local AU run cannot complete because of missing Chocolatey extensions or environment-specific helpers, report the blocker instead of filling generated fields by hand.
@@ -22,7 +23,16 @@
 - Winget cannot and should never be used as a source of truth.
 - The Wayback Machine, Internet Archive, `web.archive.org`, `archive.org`, and other web archives must not be used as package sources or update sources.
 
+## Package Icons
+
+- Put package icons in the `icons` folder.
+- Use PNG or SVG icons.
+- Match the icon filename to the package ID. You may omit the `.install` or `.portable` suffix.
+- Use icons with transparent backgrounds when available.
+- Run [Update-IconUrl.ps1](scripts/Update-IconUrl.ps1) with `-Optimize` to update icon URLs.
+
 ## Package README Documentation
 
+- Keep Veeam's package's `PARAMETERS.md` in sync with the silent parameters accepted by its installer, including names, defaults, and requirements.
 - After editing a package's `README.md`, verify that the text from line 3 through the end is no more than 4,000 characters, including Markdown, URLs, whitespace, and line endings. This is the text AU uses for the package description. Shorten other content as needed to meet the limit.
 - Preserve the mandatory final three-line automatic-update notice verbatim, including its wording, line breaks, and maintainer issue link. Do not shorten or replace it to meet the character limit.
