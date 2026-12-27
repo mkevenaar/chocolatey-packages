@@ -1,22 +1,18 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url32          = 'https://downloads.plex.tv/plex-media-server-new/1.42.2.10156-f737b826c/windows/PlexMediaServer-1.42.2.10156-f737b826c-x86.exe'
-$checksum32     = '7f472ccf09c652b03c1a16e2beb11590ed7c61dc613dd7d98cc8d4d08d6b974b'
-$checksumType32 = 'sha256'
-$url64          = 'https://downloads.plex.tv/plex-media-server-new/1.43.5.11079-b3b13e506/windows/PlexMediaServer-1.43.5.11079-b3b13e506-x86_64.exe'
-$checksum64     = 'd201c1aacde7d22355202bf38a4ff871811db268d53d45dd399cc839a6810e9d'
+$url64          = 'https://downloads.plex.tv/plex-media-server-new/1.43.6.11212-fa660d0cd/windows/PlexMediaServer-1.43.6.11212-fa660d0cd-x86_64.exe'
+$checksum64     = '538d00b8cbffe734ce99c3c4423dbfeeca8498599bb853edd1ce10d7a143c762'
 $checksumType64 = 'sha256'
 
-Start-CheckandStop "Plex Media Server"
+if (-not [Environment]::Is64BitOperatingSystem -or $env:ChocolateyForceX86 -eq 'true') {
+  throw 'Plex Media Server requires 64-bit Windows. Only the x64 installer is available.'
+}
 
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
   unzipLocation = $toolsDir
   fileType      = 'exe'
-  url           = $url32
-  checksum      = $checksum32
-  checksumType  = $checksumType32
   url64bit      = $url64
   checksum64    = $checksum64
   checksumType64= $checksumType64
@@ -25,6 +21,24 @@ $packageArgs = @{
   validExitCodes= @(0)
 }
 
-Install-ChocolateyPackage @packageArgs
+$plexPath = $null
+$plex = Get-Process -Name 'Plex Media Server' -ErrorAction SilentlyContinue
+if ($plex) {
+  if (@($plex).Count -gt 1 -or -not $plex.Path) {
+    throw 'Close all Plex Media Server instances before installing.'
+  }
 
-if ($ProcessWasRunning -eq "True") {&$ProcessFullPath}
+  $plexPath = $plex.Path
+  if (-not $plex.CloseMainWindow() -or -not $plex.WaitForExit(10000)) {
+    Stop-Process -InputObject $plex -Force
+    $plex.WaitForExit()
+  }
+}
+
+try {
+  Install-ChocolateyPackage @packageArgs
+} finally {
+  if ($plexPath -and -not (Get-Process -Name 'Plex Media Server' -ErrorAction SilentlyContinue)) {
+    Start-Process -FilePath $plexPath
+  }
+}
