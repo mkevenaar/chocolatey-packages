@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url          = 'https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.exe'
-$checksum     = '7b5ae0783970e61f8b983930e8a5dcc485b47b9f188e9def822dafbe5989b6c6'
+$url          = 'https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1.exe'
+$checksum     = '9c82c808c3941124ba90a9432e18343b823a2edc2f8fee0f4bad248436492dbf'
 $checksumType = 'sha256'
 
 # Workaround for https://youtrack.jetbrains.com/issue/IDEA-202935
