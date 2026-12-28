@@ -7,7 +7,7 @@ Package can be verified like this:
 
 1. Go to
 
-   x64: https://artifacts.videolan.org/vlc-3.0/nightly-win64/20261228-0216/vlc-3.0.25-win64-75cd6764.exe
+   x64: https://artifacts.videolan.org/vlc/nightly-win64/20261228-0426/vlc-4.0.0-dev-win64-c1dad2c4.exe
 
    to download the installer.
 
@@ -15,11 +15,11 @@ Package can be verified like this:
    - Use powershell function 'Get-FileHash'
    - Use Chocolatey utility 'checksum.exe'
 
-   checksum64: D5CCC713EE66D06DAF9968C1A38D91A2411608A5E26EAD4BF925C36062580F0A
+   checksum64: C7D6BD8552D44CFA24C9BDB5C117BC626E62C48B6E6B40057C20B737DD3C898A
 
 Using AU:
 
-   Get-RemoteChecksum https://artifacts.videolan.org/vlc-3.0/nightly-win64/20261228-0216/vlc-3.0.25-win64-75cd6764.exe
+   Get-RemoteChecksum https://artifacts.videolan.org/vlc/nightly-win64/20261228-0426/vlc-4.0.0-dev-win64-c1dad2c4.exe
 
 File 'LICENSE.txt' obtained from:
    https://git.videolan.org/?p=vlc.git;a=blob_plain;f=COPYING;hb=HEAD
