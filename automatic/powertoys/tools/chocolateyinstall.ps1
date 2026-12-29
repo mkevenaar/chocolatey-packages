@@ -1,9 +1,9 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$version        = "0.103.3551"
-$url64 = 'https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysSetup-0.103.3551.0-x64.exe'
-$checksum64 = '6ec94b191a316722beb02034fb001b7b6e1304cb77ddfceac946708e9336149e'
+$version        = "0.103.3622"
+$url64 = 'https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysSetup-0.103.3622.0-x64.exe'
+$checksum64 = '85fd478a7bfe3aa88106881a099eb59895242035dcba013c0167475cf556b8f7'
 
 $WindowsVersion=[Environment]::OSVersion.Version
 if ($WindowsVersion.Major -ne "10") {
