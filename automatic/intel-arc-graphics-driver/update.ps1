@@ -21,40 +21,10 @@ function Get-RegexMatch {
   $match
 }
 
-function Get-RemoteChecksum {
-  param(
-    [string]$Url
-  )
-
-  $checksumType = 'sha256'
-  $fileName = Split-Path -Path ([System.Uri]$Url).AbsolutePath -Leaf
-  $downloadDirectory = Join-Path -Path $env:TEMP -ChildPath ([System.Guid]::NewGuid().ToString())
-  $destination = Join-Path -Path $downloadDirectory -ChildPath $fileName
-  $previousProgressPreference = $ProgressPreference
-
-  try {
-    $ProgressPreference = 'SilentlyContinue'
-    New-Item -Path $downloadDirectory -ItemType Directory -Force | Out-Null
-    Invoke-WebRequest -Uri $Url -UseBasicParsing -OutFile $destination
-    $checksum = Get-FileHash -Path $destination -Algorithm $checksumType | ForEach-Object Hash
-  }
-  finally {
-    $ProgressPreference = $previousProgressPreference
-    if (Test-Path -LiteralPath $downloadDirectory) {
-      Remove-Item -LiteralPath $downloadDirectory -Recurse -Force
-    }
-  }
-
-  @{
-    Checksum64     = $checksum
-    ChecksumType64 = $checksumType
-  }
-}
-
 function global:au_SearchReplace {
   @{
     'tools\chocolateyInstall.ps1' = @{
-      "(^[$]url64\s*=\s*)('.*')"      = "`$1'$($Latest.URL64)'"
+      "(^[$]url64\s*=\s*)('.*')"          = "`$1'$($Latest.URL64)'"
       "(^[$]checksum64\s*=\s*)('.*')"       = "`$1'$($Latest.Checksum64)'"
       "(^[$]checksumType64\s*=\s*)('.*')" = "`$1'$($Latest.ChecksumType64)'"
     }
@@ -70,27 +40,34 @@ function global:au_GetLatest {
 
   $versionMatch = Get-RegexMatch `
     -Content $downloadPage.Content `
-    -Pattern '<meta\s+name="DownloadVersion"\s+content="(?<Version>\d+(?:\.\d+){3})(?:\s+[^"]*)?"\s*/?>' `
+    -Pattern '>\s*Version\s+(?<Version>\d+\.\d+\.(?<DriverVersion>\d+\.\d+))\b' `
     -ErrorMessage "Failed to locate the Intel Arc graphics driver version on '$ReleasesUrl'."
 
+  $driverVersion = [regex]::Escape($versionMatch.Groups['DriverVersion'].Value)
   $downloadMatch = Get-RegexMatch `
     -Content $downloadPage.Content `
-    -Pattern 'https://downloadmirror\.intel\.com/(?<PackageNumber>\d+)/gfx_win_(?<DriverVersion>\d+\.\d+)\.exe' `
+    -Pattern "https://downloadmirror\.intel\.com/(?<PackageNumber>\d+)/gfx_win_$driverVersion\.exe\b" `
     -ErrorMessage "Failed to locate the Intel Arc graphics driver download URL on '$ReleasesUrl'."
 
+  # Intel publishes the checksum between the matching download title and its link.
+  $downloadDetails = $downloadPage.Content.Substring(0, $downloadMatch.Index)
+  $checksumMatch = Get-RegexMatch `
+    -Content $downloadDetails `
+    -Pattern "gfx_win_$driverVersion\s*<.*?SHA512:\s*</span>\s*(?<Checksum>[a-f0-9]{128})\b" `
+    -ErrorMessage "Failed to locate the Intel Arc graphics driver SHA512 checksum on '$ReleasesUrl'."
+
+  $packageNumber = $downloadMatch.Groups['PackageNumber'].Value
   $releaseNotesMatch = Get-RegexMatch `
     -Content $downloadPage.Content `
-    -Pattern 'https://downloadmirror\.intel\.com/\d+/ReleaseNotes_+[^"''<>\s)]+?\.pdf' `
+    -Pattern "https://downloadmirror\.intel\.com/$packageNumber/ReleaseNotes_+$driverVersion[^\x22'<>\s)]*\.pdf\b" `
     -ErrorMessage "Failed to locate the Intel Arc graphics driver release notes URL on '$ReleasesUrl'."
 
-  $checksum = Get-RemoteChecksum -Url $downloadMatch.Value
-
   @{
-    URL64         = $downloadMatch.Value
-    Checksum64    = $checksum.Checksum64
-    ChecksumType64 = $checksum.ChecksumType64
-    Version       = $versionMatch.Groups['Version'].Value
-    ReleaseNotes  = $releaseNotesMatch.Value
+    URL64          = $downloadMatch.Value
+    Checksum64     = $checksumMatch.Groups['Checksum'].Value
+    ChecksumType64 = 'sha512'
+    Version        = $versionMatch.Groups['Version'].Value
+    ReleaseNotes   = $releaseNotesMatch.Value
   }
 }
 

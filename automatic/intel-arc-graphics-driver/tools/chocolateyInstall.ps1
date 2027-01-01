@@ -1,9 +1,9 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url64          = 'https://downloadmirror.intel.com/932273/gfx_win_101.9175.exe'
-$checksum64     = '326B3B2BE5B77F2C8EA4FFF84756382B7A2DDE9166E1EDFEDB5677365646B443'
-$checksumType64 = 'sha256'
+$url64          = 'https://downloadmirror.intel.com/934965/gfx_win_101.9261.exe'
+$checksum64     = '002106c0f59986fbb9c393291b4554540915f54264e02d7e9f08b7b45de07f761e921ade371fcae584d929affde04680b3b8ecb5855381e855edeb259a3288d7'
+$checksumType64 = 'sha512'
 
 $minimumBuild = 19042
 $osBuild = [Environment]::OSVersion.Version.Build
