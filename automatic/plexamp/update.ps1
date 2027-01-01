@@ -1,6 +1,6 @@
 Import-Module Chocolatey-AU
 
-$feed_url = 'https://www.plex.tv/wp-json/plex/v1/downloads/plexamp'
+$feed_url = 'https://plexamp.plex.tv/plexamp.plex.tv/desktop/latest.yml'
 
 $releases = 'https://www.plex.tv/plexamp/'
 
@@ -59,16 +59,22 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-  $json = Invoke-RestMethod -Uri $feed_url
+  $manifest = (Invoke-WebRequest -Uri $feed_url -UseBasicParsing).Content
+  if ($manifest -is [byte[]]) {
+    $manifest = [Text.Encoding]::UTF8.GetString($manifest)
+  }
 
-  $version = $json.data.computer.windows.version
-  $version = Get-Version($version)
-  $version.prerelease = $null
+  if ($manifest -notmatch '(?m)^version: (\d+\.\d+\.\d+)[ \t]*\r?$') {
+    throw "Missing or invalid Plexamp Windows version in $feed_url"
+  }
+  $version = $Matches[1]
+  if ($manifest -notmatch "(?m)^path: (Plexamp Setup $([regex]::Escape($version))\.exe)[ \t]*\r?$") {
+    throw "Missing Plexamp Windows installer for version $version in $feed_url"
+  }
 
-  $url = $json.data.computer.windows.releases.url
   return @{
-    URL64    = $url
-    Version  = $version
+    URL64    = [uri]::new([uri]$feed_url, $Matches[1]).AbsoluteUri
+    Version  = Get-Version $version
     FileType = 'exe'
   }
 }
