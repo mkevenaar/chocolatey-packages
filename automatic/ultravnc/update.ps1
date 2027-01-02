@@ -11,7 +11,12 @@ $options =
   Headers = $headers
 }
 
-function global:au_BeforeUpdate { Get-RemoteFiles -NoSuffix -Purge }
+function global:au_BeforeUpdate {
+  Get-RemoteFiles -NoSuffix -Purge
+  if ($Latest.Checksum32 -ne $Latest.ExpectedHash32 -or $Latest.Checksum64 -ne $Latest.ExpectedHash64) {
+    throw 'Downloaded UltraVNC installers do not match the SHA256 hashes on the release page'
+  }
+}
 
 function global:au_GetLatest {
   $versionPage = Invoke-WebRequest -Uri $releases -UseBasicParsing -ErrorAction Stop
@@ -28,23 +33,17 @@ function global:au_GetLatest {
   $releaseUrl = [uri]::new([uri]$releases, $releaseLinks[0])
   $releasePage = Invoke-WebRequest -Uri $releaseUrl -UseBasicParsing -ErrorAction Stop
 
+  # UltraVNC groups downloads by major and minor version, e.g. 1.8 under 1800.
+  $directory = $versionShort.Substring(0, 2) + '00'
   $urls = @{}
+  $hashes = @{}
   foreach ($architecture in @('x86', 'x64')) {
-    $downloadLinks = @($releasePage.Links | Where-Object {
-      $_.href -match "/summary/[^/]+/\d+-ultravnc-${versionShort}-${architecture}-setup\.html$"
-    } | Select-Object -ExpandProperty href -Unique)
-    if ($downloadLinks.Count -ne 1) { throw "Expected one $architecture installer for UltraVNC $version; found $($downloadLinks.Count)" }
-
-    # jDownloads returns a JavaScript redirect to the actual installer directory.
-    $downloadUrl = [uri]::new($releaseUrl, ($downloadLinks[0] -replace '/summary/', '/send/'))
-    $downloadPage = Invoke-WebRequest -Uri $downloadUrl -UseBasicParsing -ErrorAction Stop
-    $redirect = [regex]::Match($downloadPage.Content, '(?i)document\.location\.href\s*=\s*["''](?<Url>https://(?:www\.)?uvnc\.eu/download/[^"''<>]+)["'']')
-    if (!$redirect.Success) { throw "Unable to resolve the UltraVNC $version $architecture installer URL" }
-    $url = [Net.WebUtility]::HtmlDecode($redirect.Groups['Url'].Value)
-    if ([IO.Path]::GetFileName(([uri]$url).AbsolutePath) -ine "UltraVNC_${versionShort}_${architecture}_Setup.exe") {
-      throw "Unexpected installer URL for UltraVNC $version ${architecture}: $url"
-    }
-    $urls[$architecture] = $url
+    $fileName = "UltraVNC_${versionShort}_${architecture}_Setup.exe"
+    $pattern = '(?i)SHA256 hash of\s+' + [regex]::Escape($fileName) + ':\s*<br\s*/?>\s*([a-f0-9]{64})\b'
+    $hashMatches = [regex]::Matches($releasePage.Content, $pattern)
+    if ($hashMatches.Count -ne 1) { throw "Expected one SHA256 hash for $fileName; found $($hashMatches.Count)" }
+    $hashes[$architecture] = $hashMatches[0].Groups[1].Value
+    $urls[$architecture] = "https://uvnc.eu/download/$directory/$fileName"
   }
 
   # Retain the package's historical version format (for example, 1.2.3.4 -> 1.2340).
@@ -54,6 +53,8 @@ function global:au_GetLatest {
   return @{
     URL32 = $urls.x86
     URL64 = $urls.x64
+    ExpectedHash32 = $hashes.x86
+    ExpectedHash64 = $hashes.x64
     Version = $packageVersion
     FileType = 'exe'
     Options = $options
