@@ -3,25 +3,17 @@ Import-Module Chocolatey-AU
 $releases = 'https://www.rarlab.com/download.htm'
 
 function global:au_AfterUpdate {
-  $re = "winrar-x64-$($Latest.FileVersion)(.+)?.exe"
-  $download_page = Invoke-WebRequest -Uri $releases
-  $urls = $download_page.links | Where-Object href -match $re
-  $defaultLocale = "en"
-
-  $lines = @()
-
-  foreach ($url64 in $urls) {
-    $url64 = 'https://www.rarlab.com' + $url64.href
-    $locale = ([regex]::Match($url64,$re)).Captures.Groups[1].value
-    if ($locale -eq '') {
-      $locale = $defaultLocale
+    $pattern = "/winrar-x64-$($Latest.FileVersion)([a-z]*)\.exe$"
+    $lines = foreach ($href in $Latest.Installers) {
+        if ($href -match $pattern) {
+            $locale = $Matches[1]
+            if (!$locale) { $locale = 'en' }
+            $url64 = [uri]::new([uri]$releases, $href).AbsoluteUri
+            $checksum64 = Get-RemoteChecksum $url64
+            "$locale|$url64|$checksum64"
+        }
     }
-    #Write-Host "Getting checksums for locale $($locale)"
-    $checksum64 = Get-RemoteChecksum $url64
-    $line = @($locale; $url64; $checksum64) -join '|'
-    $lines += ,$line
-  }
-  [System.IO.File]::WriteAllLines("$PSScriptRoot\tools\downloadInfo.csv", $lines);
+    [System.IO.File]::WriteAllLines("$PSScriptRoot\tools\downloadInfo.csv", $lines)
 }
 
 function global:au_SearchReplace {
@@ -34,13 +26,16 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $download_page = Invoke-WebRequest -Uri $releases
-    $version = $download_page.Links | Where-Object href -Match "winrar-x64-\d+.exe" | Select-Object -First 1 -ExpandProperty innerhtml
-    $version = ([regex]::Match($version,'\(64 bit\) (.+)</[bB]>')).Captures.Groups[1].value
-    $fileVersion = $version.Replace('.','')
+    $download_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
+    $installers = $download_page.Links.href | Where-Object { $_ -match '/winrar-x64-\d+[a-z]*\.exe$' } | Select-Object -Unique
+    $english = $installers | Where-Object { $_ -match '/winrar-x64-\d+\.exe$' } | Select-Object -First 1
+    if (!$english -or $english -notmatch '/winrar-x64-(\d+)(\d{2})\.exe$') {
+        throw "Could not find a versioned English WinRAR x64 installer at $releases"
+    }
     @{
-      Version = $version
-      FileVersion = $fileVersion
+        Version = "$($Matches[1]).$($Matches[2])"
+        FileVersion = "$($Matches[1])$($Matches[2])"
+        Installers = $installers
     }
 }
 
