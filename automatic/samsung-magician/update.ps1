@@ -64,15 +64,23 @@ function global:au_GetLatest {
 
     $downloads = [System.Net.WebUtility]::HtmlDecode($contents.Groups[1].Value) | ConvertFrom-Json
     $re = '^Samsung_Magician_Installer_Official_(\d+(?:\.\d+){1,3})\.exe$'
-    $installer = $downloads.softwares | Where-Object { $_.fileName -match $re } |
-        Sort-Object { [version]([regex]::Match($_.fileName, $re).Groups[1].Value) } -Descending |
-        Select-Object -First 1
-    if (-not $installer -or -not $installer.downloadUrl) {
+    $installer = $null
+    $latestVersion = $null
+    foreach ($software in $downloads.softwares) {
+        if ($software.downloadUrl -and $software.fileName -match $re) {
+            $candidateVersion = [version]$Matches[1]
+            if ($candidateVersion -gt $latestVersion) {
+                $installer = $software
+                $latestVersion = $candidateVersion
+            }
+        }
+    }
+    if (-not $installer) {
         throw 'Failed to find a Samsung Magician Windows installer in the support metadata.'
     }
 
     $url = $installer.downloadUrl
-    $version = (Get-Version ([regex]::Match($installer.fileName, $re).Groups[1].Value)).ToString()
+    $version = (Get-Version $latestVersion.ToString()).ToString()
 
     # Return the necessary details
     return @{

@@ -3,8 +3,8 @@
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 . $toolsDir\helpers.ps1
 
-$url                       = 'https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_UK&OriginYN=N&ModelType=N&ModelName=MZ-V9P4T0&CttFileID=9456399&CDCttType=SW&VPath=SW%2F202609%2F20260915101727932%2FSamsung_Magician_Installer_Official_9.0.2.500.exe'
-$checksum                  = '645CC9F19E411645CC3D8C862359B8A41C8CC53C7B1C1D262C25CAED67F46624'
+$url                       = 'https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_UK&OriginYN=N&ModelType=N&ModelName=MZ-V9P4T0&CttFileID=9456399&CDCttType=SW&VPath=SW%2F202612%2F20261210160815011%2FSamsung_Magician_installer_Official_9.1.0.230.exe'
+$checksum                  = '4178C5553FA9B455AEBB251C9ABB13A9E467F39CBDB446B45B4E6633A1D89738'
 $checksumType              = 'sha256'
 
 # Download the installer using Chocolatey's internal handling
